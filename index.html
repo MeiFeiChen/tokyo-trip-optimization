@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東京六天五夜家庭自由行最佳化 — 求解過程互動模擬演示 v18（離線版）</title>
+  <style>
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-amber-900: oklch(41.4% 0.112 45.904);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-100: oklch(95% 0.052 163.051);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-emerald-800: oklch(43.2% 0.095 166.913);
+    --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-blue-950: oklch(28.2% 0.091 267.935);
+    --color-purple-100: oklch(94.6% 0.033 307.174);
+    --color-purple-900: oklch(38.1% 0.176 304.987);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-100: oklch(94.1% 0.03 12.58);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-700: oklch(51.4% 0.222 16.935);
+    --color-rose-800: oklch(45.5% 0.188 13.697);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-7xl: 80rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-wider: 0.05em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .sticky {
+    position: sticky;
+  }
+  .top-0 {
+    top: calc(var(--spacing) * 0);
+  }
+  .mx-0\.5 {
+    margin-inline: calc(var(--spacing) * 0.5);
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-2\.5 {
+    margin-block: calc(var(--spacing) * 2.5);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: calc(var(--spacing) * 1);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .ml-3 {
+    margin-left: calc(var(--spacing) * 3);
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .h-0\.5 {
+    height: calc(var(--spacing) * 0.5);
+  }
+  .h-1 {
+    height: calc(var(--spacing) * 1);
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-auto {
+    height: auto;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-28 {
+    max-height: calc(var(--spacing) * 28);
+  }
+  .max-h-\[210px\] {
+    max-height: 210px;
+  }
+  .max-h-\[300px\] {
+    max-height: 300px;
+  }
+  .max-h-\[380px\] {
+    max-height: 380px;
+  }
+  .max-h-\[520px\] {
+    max-height: 520px;
+  }
+  .min-h-\[125px\] {
+    min-height: 125px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-7xl {
+    max-width: var(--container-7xl);
+  }
+  .min-w-\[680px\] {
+    min-width: 680px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+  .space-y-1 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-1\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-3 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-4 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-6 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .divide-y {
+    :where(& > :not(:last-child)) {
+      --tw-divide-y-reverse: 0;
+      border-bottom-style: var(--tw-border-style);
+      border-top-style: var(--tw-border-style);
+      border-top-width: calc(1px * var(--tw-divide-y-reverse));
+      border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+    }
+  }
+  .divide-slate-200 {
+    :where(& > :not(:last-child)) {
+      border-color: var(--color-slate-200);
+    }
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-t-2 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 2px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-\[\#3B6998\] {
+    border-color: #3B6998;
+  }
+  .border-\[\#5C8D76\] {
+    border-color: #5C8D76;
+  }
+  .border-\[\#805AD5\] {
+    border-color: #805AD5;
+  }
+  .border-\[\#D69E2E\] {
+    border-color: #D69E2E;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
+  .border-emerald-300 {
+    border-color: var(--color-emerald-300);
+  }
+  .border-emerald-500 {
+    border-color: var(--color-emerald-500);
+  }
+  .border-rose-500 {
+    border-color: var(--color-rose-500);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .border-slate-300\/90 {
+    border-color: color-mix(in srgb, oklch(86.9% 0.022 252.894) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-300) 90%, transparent);
+    }
+  }
+  .border-slate-400 {
+    border-color: var(--color-slate-400);
+  }
+  .border-slate-500\/40 {
+    border-color: color-mix(in srgb, oklch(55.4% 0.046 257.417) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-500) 40%, transparent);
+    }
+  }
+  .bg-\[\#2B3A4A\] {
+    background-color: #2B3A4A;
+  }
+  .bg-\[\#3B6998\] {
+    background-color: #3B6998;
+  }
+  .bg-\[\#5C8D76\] {
+    background-color: #5C8D76;
+  }
+  .bg-\[\#805AD5\] {
+    background-color: #805AD5;
+  }
+  .bg-\[\#36485C\] {
+    background-color: #36485C;
+  }
+  .bg-\[\#C59B6D\] {
+    background-color: #C59B6D;
+  }
+  .bg-\[\#E8E3D9\] {
+    background-color: #E8E3D9;
+  }
+  .bg-\[\#FAF8F5\] {
+    background-color: #FAF8F5;
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-50\/70 {
+    background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-50) 70%, transparent);
+    }
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-blue-50 {
+    background-color: var(--color-blue-50);
+  }
+  .bg-blue-100 {
+    background-color: var(--color-blue-100);
+  }
+  .bg-emerald-50 {
+    background-color: var(--color-emerald-50);
+  }
+  .bg-emerald-50\/70 {
+    background-color: color-mix(in srgb, oklch(97.9% 0.021 166.113) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-50) 70%, transparent);
+    }
+  }
+  .bg-emerald-50\/90 {
+    background-color: color-mix(in srgb, oklch(97.9% 0.021 166.113) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-50) 90%, transparent);
+    }
+  }
+  .bg-emerald-100 {
+    background-color: var(--color-emerald-100);
+  }
+  .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+  .bg-emerald-700 {
+    background-color: var(--color-emerald-700);
+  }
+  .bg-purple-100 {
+    background-color: var(--color-purple-100);
+  }
+  .bg-rose-50\/70 {
+    background-color: color-mix(in srgb, oklch(96.9% 0.015 12.422) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-50) 70%, transparent);
+    }
+  }
+  .bg-rose-100 {
+    background-color: var(--color-rose-100);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-slate-200 {
+    background-color: var(--color-slate-200);
+  }
+  .bg-slate-200\/70 {
+    background-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-200) 70%, transparent);
+    }
+  }
+  .bg-slate-600 {
+    background-color: var(--color-slate-600);
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: calc(var(--spacing) * 1);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pr-1 {
+    padding-right: calc(var(--spacing) * 1);
+  }
+  .pr-2 {
+    padding-right: calc(var(--spacing) * 2);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .break-words {
+    overflow-wrap: break-word;
+  }
+  .text-\[\#2B3A4A\] {
+    color: #2B3A4A;
+  }
+  .text-\[\#3B6998\] {
+    color: #3B6998;
+  }
+  .text-\[\#5C8D76\] {
+    color: #5C8D76;
+  }
+  .text-\[\#805AD5\] {
+    color: #805AD5;
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+  .text-blue-800 {
+    color: var(--color-blue-800);
+  }
+  .text-blue-900 {
+    color: var(--color-blue-900);
+  }
+  .text-blue-950 {
+    color: var(--color-blue-950);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-emerald-800 {
+    color: var(--color-emerald-800);
+  }
+  .text-emerald-900 {
+    color: var(--color-emerald-900);
+  }
+  .text-emerald-950 {
+    color: var(--color-emerald-950);
+  }
+  .text-purple-900 {
+    color: var(--color-purple-900);
+  }
+  .text-rose-600 {
+    color: var(--color-rose-600);
+  }
+  .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+  .text-rose-800 {
+    color: var(--color-rose-800);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .italic {
+    font-style: italic;
+  }
+  .line-through {
+    text-decoration-line: line-through;
+  }
+  .no-underline {
+    text-decoration-line: none;
+  }
+  .accent-amber-400 {
+    accent-color: var(--color-amber-400);
+  }
+  .opacity-60 {
+    opacity: 60%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-inner {
+    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xs {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-1 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-emerald-400 {
+    --tw-ring-color: var(--color-emerald-400);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .hover\:bg-\[\#1E293B\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #1E293B;
+      }
+    }
+  }
+  .hover\:bg-\[\#2C5282\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #2C5282;
+      }
+    }
+  }
+  .hover\:bg-\[\#4A7561\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #4A7561;
+      }
+    }
+  }
+  .hover\:bg-amber-600 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-amber-600);
+      }
+    }
+  }
+  .hover\:bg-slate-50 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-50);
+      }
+    }
+  }
+  .hover\:bg-slate-100 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-100);
+      }
+    }
+  }
+  .hover\:bg-white\/60 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, #fff 60%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+        }
+      }
+    }
+  }
+  .sm\:w-\[42\%\] {
+    @media (width >= 40rem) {
+      width: 42%;
+    }
+  }
+  .sm\:w-\[58\%\] {
+    @media (width >= 40rem) {
+      width: 58%;
+    }
+  }
+  .sm\:flex-row {
+    @media (width >= 40rem) {
+      flex-direction: row;
+    }
+  }
+  .sm\:items-center {
+    @media (width >= 40rem) {
+      align-items: center;
+    }
+  }
+  .md\:grid-cols-2 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-4 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .md\:flex-row {
+    @media (width >= 48rem) {
+      flex-direction: row;
+    }
+  }
+  .md\:items-center {
+    @media (width >= 48rem) {
+      align-items: center;
+    }
+  }
+  .lg\:col-span-4 {
+    @media (width >= 64rem) {
+      grid-column: span 4 / span 4;
+    }
+  }
+  .lg\:col-span-5 {
+    @media (width >= 64rem) {
+      grid-column: span 5 / span 5;
+    }
+  }
+  .lg\:col-span-7 {
+    @media (width >= 64rem) {
+      grid-column: span 7 / span 7;
+    }
+  }
+  .lg\:col-span-8 {
+    @media (width >= 64rem) {
+      grid-column: span 8 / span 8;
+    }
+  }
+  .lg\:grid-cols-12 {
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+  .lg\:flex-row {
+    @media (width >= 64rem) {
+      flex-direction: row;
+    }
+  }
+  .lg\:items-center {
+    @media (width >= 64rem) {
+      align-items: center;
+    }
+  }
+  .lg\:justify-between {
+    @media (width >= 64rem) {
+      justify-content: space-between;
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-duration: initial;
+    }
+  }
+}
+
+</style>
+  <style>
+    body {
+      background-color: #F4F1EA;
+      color: #2B3A4A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(43, 58, 74, 0.06);
+      border: 1px solid #E5E0D8;
+    }
+    .tab-btn { transition: all 0.2s ease; }
+    .tab-btn.active {
+      background-color: #2B3A4A;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .badge-dad { background-color: #E3ECF5; color: #2C5282; }
+    .badge-mom { background-color: #F5E6D3; color: #8C5A2B; }
+    .badge-bro { background-color: #E2EFE9; color: #276749; }
+    .badge-sis { background-color: #EFE4F5; color: #553C9A; }
+    .badge-all { background-color: #EDF2F7; color: #4A5568; }
+
+    /* DP Cell states */
+    .dp-curr { background-color: #2B3A4A !important; color: #FFFFFF !important; font-weight: bold; box-shadow: inset 0 0 0 2px #F6AD55; }
+    .dp-ref-up { background-color: #DBEAFE !important; color: #1E40AF !important; font-weight: bold; box-shadow: inset 0 0 0 2px #2563EB; }
+    .dp-ref-take { background-color: #FEF3C7 !important; color: #92400E !important; font-weight: bold; box-shadow: inset 0 0 0 2px #D97706; }
+    .dp-bt-chosen { background-color: #D1FAE5 !important; color: #065F46 !important; font-weight: bold; box-shadow: inset 0 0 0 2px #059669; }
+    .dp-bt-skip { background-color: #F1F5F9 !important; color: #475569 !important; box-shadow: inset 0 0 0 1px #94A3B8; }
+
+    /* Matrix Highlight Classes for Stage 03 */
+    .mat-cand { background-color: #FEF3C7 !important; color: #92400E !important; font-weight: bold; box-shadow: inset 0 0 0 2px #F59E0B; }
+    .mat-win { background-color: #DBEAFE !important; color: #1E40AF !important; font-weight: bold; box-shadow: inset 0 0 0 2px #2563EB; }
+    .mat-rem { background-color: #FFE4E6 !important; color: #9F1239 !important; font-weight: bold; text-decoration: line-through; box-shadow: inset 0 0 0 2px #E11D48; }
+    .mat-add { background-color: #D1FAE5 !important; color: #065F46 !important; font-weight: bold; box-shadow: inset 0 0 0 2px #059669; }
+  </style>
+<style>[hidden]{display:none!important}button:disabled{opacity:.4;cursor:not-allowed}.micro-layout{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:8px}.micro-layout>*{min-width:0}#microSvg,#beforeMiniSvg{height:210px;max-height:210px;width:100%;max-width:285px}#mainSvgWrapper{max-width:380px}#mainSvgWrapper:not(.dual-graph) #microSvg{max-width:380px}#microLogBox{max-height:96px;overflow-y:auto;padding:8px;scrollbar-gutter:stable}.micro-layout>div{padding:10px}.micro-layout>div:nth-child(2){gap:6px}.micro-layout>div:nth-child(2)>*+*{margin-top:0!important}#tspScheduleBody td{padding-top:5px;padding-bottom:5px}.micro-layout>div:first-child{align-self:start}.micro-layout>div:first-child>div:nth-child(2){min-height:230px;flex:0 0 auto}#microContextTableBox th,#microContextTableBox td{padding:3px;white-space:normal;word-break:normal}#microContextTableBox table{font-size:11px}sub{font-size:.75em;vertical-align:sub;line-height:0}sup{font-size:.75em;vertical-align:super;line-height:0}@media(max-width:1023px){.micro-layout{grid-template-columns:1fr}}</style></head>
+<body class="min-h-screen pb-14">
+
+  <!-- Header & Global Control Bar -->
+  <header class="bg-[#2B3A4A] text-white py-5 px-6 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="text-xs tracking-wider text-amber-300 font-semibold uppercase">演算法課程期末報告｜三階段求解過程互動模擬演示 v39（離線版）</div>
+        <h1 class="text-2xl font-bold mt-1">東京六天五夜家庭自由行最佳化</h1>
+      </div>
+
+      <a href="https://docs.google.com/presentation/d/1WoDCHFaEZRxI9NCde8RL2ORQXwN17XxVeBmcCxy4mGQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-[#36485C] text-white font-semibold text-sm rounded-lg border border-slate-500/40 transition" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px">返回簡報 ↗</a>
+    </div>
+  </header>
+<div class="max-w-7xl mx-auto px-6 mt-4"><div class="card p-4 text-sm"><strong>演示定位｜研究情境模擬與求解紀錄重現</strong><p>依簡報模擬資料呈現三階段計算邏輯，非即時執行完整三階段最佳化系統。Stage 01 提供 DP 局部計算與回溯；Stage 02、03 為標準情境的預設求解紀錄逐步播放。交通時間為靜態對稱模擬值，非 Google Maps 逐段實測；不保證整體全域最佳。</p><p class="mt-2 font-semibold text-amber-800">標準情境：可用景點總容量固定為 27.50 hr。</p></div></div>
+
+  <!-- Navigation Tabs -->
+  <nav class="max-w-7xl mx-auto px-6 mt-6">
+    <div class="flex flex-wrap gap-2 bg-[#E8E3D9] p-1.5 rounded-xl">
+      <button id="tab-0" onclick="switchTab(0)" class="tab-btn active flex-1 py-2.5 px-4 rounded-lg text-sm">
+        0. 候選資料 (23項)
+      </button>
+      <button id="tab-1" onclick="switchTab(1)" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm text-slate-700 hover:bg-white/60">
+        Stage 01：景點選擇（0-1 Knapsack＋DP）
+      </button>
+      <button id="tab-2" onclick="switchTab(2)" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm text-slate-700 hover:bg-white/60">
+        Stage 02：每日行程分配（Greedy）
+      </button>
+      <button id="tab-3" onclick="switchTab(3)" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm text-slate-700 hover:bg-white/60">
+        Stage 03：路線最佳化與回饋調整（NN＋2-opt）
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-6 mt-6">
+
+    <!-- ================= TAB 0: Candidate Overview ================= -->
+    <section id="panel-0" class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="card p-4 border-l-4 border-[#3B6998]">
+          <div class="text-xs text-slate-500">候選景點總數</div>
+          <div class="text-2xl font-bold mt-1">23 個 <span class="text-xs font-normal text-slate-500">(含 2 項必要活動)</span></div>
+        </div>
+        <div class="card p-4 border-l-4 border-[#5C8D76]">
+          <div class="text-xs text-slate-500">全部停留時間需求</div>
+          <div class="text-2xl font-bold mt-1">46.0 hr <span class="text-xs font-normal text-rose-600">(超出初始 18.5 hr)</span></div>
+        </div>
+        <div class="card p-4 border-l-4 border-[#D69E2E]">
+          <div class="text-xs text-slate-500">全部滿意度加總</div>
+          <div class="text-2xl font-bold mt-1">338 分 <span class="text-xs font-normal text-slate-500">(四人等權加總)</span></div>
+        </div>
+        <div class="card p-4 border-l-4 border-[#805AD5]">
+          <div class="text-xs text-slate-500">固定住宿與必要活動</div>
+          <div class="text-sm font-semibold mt-1">JR 上野站｜★棒球 (4h) + ★迪士尼 (7h)</div>
+        </div>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+          <h2 class="font-bold text-lg">候選景點與家庭成員喜好度矩陣（對應簡報 P.04–05）</h2>
+          <span class="text-xs text-slate-500">★ 代表必要活動（x₁ = x₁₃ = 1，預先固定選入）</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#2B3A4A] text-white text-xs uppercase">
+              <tr>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">偏好類別</th>
+                <th class="py-3 px-4">景點名稱</th>
+                <th class="py-3 px-4">所在區域</th>
+                <th class="py-3 px-4 text-right">停留 (hr)</th>
+                <th class="py-3 px-4 text-center">爸</th>
+                <th class="py-3 px-4 text-center">媽</th>
+                <th class="py-3 px-4 text-center">弟</th>
+                <th class="py-3 px-4 text-center">妹</th>
+                <th class="py-3 px-4 text-right">家庭總分</th>
+              </tr>
+            </thead>
+            <tbody id="candidateTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 1: Stage 01 0-1 Knapsack DP ================= -->
+    <section id="panel-1" class="hidden space-y-6">
+<div class="card p-4 bg-[#FAF8F5] space-y-2"><h2 class="font-bold text-base" style="color:#527DA8">公式與符號說明</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm"><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>目標式與限制式</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>目標式：Maximize Z = Σ sᵢxᵢ</div><div>限制式：Σ tᵢxᵢ ≤ <span id="dpCapFormula">27.5</span> hr</div><div>必要活動：x₁ = x₁₃ = 1</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">i：景點編號</div><div class="leading-relaxed">sᵢ：景點滿意度</div><div class="leading-relaxed">tᵢ：停留時間（hr）</div><div class="leading-relaxed">xᵢ：是否選入（1＝選入，0＝不選）</div><div class="leading-relaxed">Z：總滿意度</div><div class="leading-relaxed">Σ：加總</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>DP 遞迴式</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>DP(j, w) = max{ DP(j−1, w), DP(j−1, w − aⱼ) + sⱼ }（aⱼ ≤ w）</div><div>DP(j,w) = DP(j−1,w)（aⱼ &gt; w）</div><div>aⱼ = 2tⱼ</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">j：考慮的非必要景點數</div><div class="leading-relaxed">w：容量單位上限</div><div class="leading-relaxed">aⱼ：第 j 項的時間單位數（2tⱼ）</div><div class="leading-relaxed">sⱼ：該項滿意度</div><div class="leading-relaxed">max：取較大值</div></div></div></div></div>
+      <div class="card p-5 bg-[#FAF8F5] space-y-3">
+        <h2 class="font-bold text-lg text-[#3B6998]">DP 狀態定義與參數來源</h2>
+        <p class="text-sm">DP(j, w)：考慮前 j 個非必要候選景點，在容量上限 w 個時間單位內可取得的最大滿意度。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div class="bg-white rounded-lg border border-slate-200 p-3"><strong>j：考慮的景點數量</strong><p>23 個候選景點 − 2 個必要活動 = 21 個</p><p class="font-bold text-[#3B6998]">j = 0, 1, …, 21</p><p>j = 0 表示尚未考慮任何非必要景點；j 並非原始景點 ID。</p></div>
+          <div class="bg-white rounded-lg border border-slate-200 p-3"><strong>w：容量上限（整數時間單位）</strong><p id="dpRangeSource">(27.5 − 11) × 2 = 33</p><p id="dpRangeW" class="font-bold text-[#3B6998]">w = 0, 1, …, 33</p><p>每單位為 0.5 hr；實際容量為 0.5w hr，aⱼ = 2tⱼ。</p></div>
+        </div>
+        <p id="dpRangeSize" class="text-sm font-bold">完整矩陣：22 列 × 34 欄（含 0）；終點 DP(21, 33)。</p>
+        <p class="text-xs text-slate-600">初始條件：DP(0,w) = 0、DP(j,0) = 0。下方局部矩陣以小時顯示容量，僅展示前 4 項景點及 0～4 hr（w = 0～8）。若 aⱼ &gt; w，只能不選；否則比較選入與不選的滿意度。</p>
+      </div>
+      <!-- Interactive DP Control Bar -->
+      <div class="card p-5 bg-[#FAF8F5] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="font-bold text-lg">Stage 01：景點選擇（0-1 Knapsack＋DP）</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetDpDemo()" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg cursor-pointer">
+            ↺ 重置
+          </button>
+          <button onclick="prevDpCell()" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg cursor-pointer">
+            ◀ 前一步
+          </button>
+          <span id="dpStepIndicator" class="px-2.5 py-1.5 bg-slate-200 rounded-lg font-mono text-xs font-bold">j=3, 3.0h</span>
+          <button onclick="stepDpCell()" class="px-3 py-2 bg-[#3B6998] hover:bg-[#2C5282] text-white text-xs font-bold rounded-lg cursor-pointer">
+            後一步 ▶
+          </button>
+          <button onclick="jumpAkihabaraDemo()" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold rounded-lg cursor-pointer">
+            ★ 秋葉原 29 分
+          </button>
+          <button onclick="runDpBacktrack()" class="px-3 py-2 bg-[#5C8D76] hover:bg-[#4A7561] text-white text-xs font-bold rounded-lg cursor-pointer">
+            ↶ 逆向回溯
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Formula Explanation Box -->
+      <div id="dpFormulaLog" class="px-5 py-3.5 rounded-xl bg-slate-800 text-white text-xs font-mono leading-relaxed shadow-inner">
+        [準備就緒] 必要活動（棒球 4h/13分 + 迪士尼 7h/18分 = 11h/31分）已預先選入。點擊「★ 秋葉原 29 分箭頭圖解」或「↶ 演示逆向回溯箭頭」觀看視覺跳躍！
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- SVG Arrow Matrix Canvas -->
+        <div class="card p-4 lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base">DP 動態箭頭跳躍圖解（前 4 項非必要景點 × 容量 0～4.0 hr）</h3>
+              <p class="text-xs text-slate-500">藍色虛線＝正上方「不選」｜橘色實線＝左上方「選入」｜綠色實線＝回溯跳躍路徑</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto bg-[#FAF8F5] rounded-xl border border-slate-200 p-2">
+            <svg id="dpArrowSvg" viewBox="0 0 840 380" class="w-full h-auto"></svg>
+          </div>
+
+          <!-- Local 0~4hr Cell Selected Spots Indicator -->
+          <div id="localCellCompositionBox" class="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          </div>
+
+
+        </div>
+
+        <!-- Selected Spots & Backtrack Log -->
+        <div class="card p-3 lg:col-span-4 flex flex-col">
+          <h3 class="font-bold text-base mb-1">DP 完整回溯景點清單（依目前容量）</h3>
+          <p class="text-xs text-slate-500 mb-3">逆向回溯用於從最大滿意度找出實際入選景點。同分保留前一狀態；若目前值大於上方，選入並扣除時間，否則不選。局部箭頭為前4項、4 hr的回溯示意；完整清單依目前容量計算，列出全部23個候選景點；未入選者以刪除線表示。</p>
+          <div id="backtrackTraceBox" class="hidden mb-3 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-mono text-emerald-900 max-h-28 overflow-y-auto"></div>
+          <div id="dpListWrap" class="overflow-y-auto max-h-[380px] border border-slate-200 rounded-lg">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                <tr>
+                  <th class="py-1 px-1.5">ID</th>
+                  <th class="py-1 px-1.5">候選景點</th>
+                  <th class="py-1 px-1.5">區域</th>
+                  <th class="py-1 px-1.5 text-right">hr</th>
+                  <th class="py-1 px-1.5 text-right">分</th>
+                </tr>
+              </thead>
+              <tbody id="dpSelectedListBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+<div id="dpFinalResults"><h3 class="font-bold text-lg mb-3">最終求解結果（依目前容量）</h3>      <!-- KPI Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="card p-4">
+          <div class="text-xs text-slate-500">入選景點數</div>
+          <div id="dpSelectedCount" class="text-2xl font-bold text-[#2B3A4A] mt-1">15 / 23</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-slate-500">總家庭滿意度 Z</div>
+          <div id="dpTotalScore" class="text-2xl font-bold text-[#3B6998] mt-1">217 分</div>
+          <div id="dpFormulaText" class="text-xs text-slate-500 mt-0.5">31 (必要) + DP(21, 33) = 217</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-slate-500">已使用停留時間</div>
+          <div id="dpUsedTime" class="text-2xl font-bold text-[#5C8D76] mt-1">27.5 hr</div>
+          <div id="dpRemainTime" class="text-xs text-slate-500 mt-0.5">剩餘容量：0.0 hr</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-xs text-slate-500">限制與偏好檢查</div>
+          <div id="dpConstraintCheck" class="text-sm font-bold text-emerald-700 mt-1">✓ 必要活動與四成員偏好皆符合</div>
+        </div>
+      </div>
+
+<div class="card p-4 mt-3">          <!-- Individual Scores Bar -->
+          <div class="pt-3 border-t border-slate-200">
+            <h4 class="font-bold text-sm mb-3">四位家庭成員個人滿意度分布</h4>
+            <div id="memberBars" class="space-y-2.5 text-xs"></div>
+          </div><p id="memberMaxExplain" class="text-xs text-slate-600 mt-2"></p></div></div>
+    </section>
+
+    <!-- ================= TAB 2: Stage 02 Greedy Bin Packing ================= -->
+    <section id="panel-2" class="hidden space-y-6">
+<div class="card p-4 bg-[#FAF8F5] space-y-2"><h2 class="font-bold text-base" style="color:#679C87">公式與符號說明</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm"><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>每日容量</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>C<sub>d</sub> = T<sub>d</sub> − R<sub>d</sub> − M<sub>d</sub></div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">d（Day）：旅遊日（1～6）</div><div class="leading-relaxed">C<sub>d</sub>（Capacity）：初始景點容量</div><div class="leading-relaxed">T<sub>d</sub>（Total Time）：每日原始總時間</div><div class="leading-relaxed">R<sub>d</sub>（Rest Time）：休息時間</div><div class="leading-relaxed">M<sub>d</sub>（Movement Time）：預留交通時間，均以 hr 計。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>分配限制</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>Σ<sub>d=1</sub><sup>6</sup> y<sub>id</sub> = 1（每個入選景點）</div><div>Σᵢ tᵢy<sub>id</sub> ≤ C<sub>d</sub></div><div>y<sub>id</sub> ≤ a<sub>id</sub></div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">i：入選景點編號</div><div class="leading-relaxed">tᵢ：停留時間</div><div class="leading-relaxed">y<sub>id</sub>：是否分配至第 d 日（0 或 1）</div><div class="leading-relaxed">a<sub>id</sub>：該日是否允許安排（0 或 1）</div><div class="leading-relaxed">Σ：加總；d=1～6 表示加總六天的安排值，每個入選景點只分配一次。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>Greedy 優先順序</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>日期順序：D6 → D4 → D2 → D5</div><div>同區 &gt; 鄰區 &gt; 其他區（先檢查日期及剩餘容量）</div><div>地理優先順位相同時取 max tᵢ，再取 min ID</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">max tᵢ：地理優先順位相同時，優先較長停留時間</div><div class="leading-relaxed">min ID：時間相同時優先較小景點編號。</div></div></div></div></div>
+      <!-- Top Control Bar -->
+      <div class="card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#FAF8F5]">
+        <div class="space-y-1.5">
+          <h2 class="font-bold text-lg">Stage 02：每日行程分配（Bin Packing 概念＋地理優先 Greedy）</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="resetGreedy()" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg cursor-pointer">
+            ↺ 回到初始
+          </button>
+          <button onclick="prevGreedy()" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg cursor-pointer">
+            ◀ 前一步
+          </button>
+          <span id="greedyStepIndicator" class="px-2.5 py-1.5 bg-slate-200 rounded-lg font-mono text-xs font-bold">Step 0 / 13</span>
+          <button onclick="stepGreedy()" class="px-3 py-2 bg-[#3B6998] hover:bg-[#2C5282] text-white text-xs font-bold rounded-lg cursor-pointer">
+            後一步 ▶
+          </button>
+          <button id="greedyAutoBtn" onclick="toggleAutoGreedy()" class="px-3 py-2 bg-[#5C8D76] hover:bg-[#4A7561] text-white text-xs font-bold rounded-lg cursor-pointer">
+            ⏩ 自動播放
+          </button>
+          <button onclick="runFullGreedy()" class="px-3 py-2 bg-[#2B3A4A] hover:bg-[#1E293B] text-white text-xs font-bold rounded-lg cursor-pointer">
+            ⏭ 直接完成
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion & Step Log Banner -->
+      <div id="greedyStepBanner" class="px-5 py-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950 font-medium flex items-center justify-between">
+        <span id="greedyBannerText">目前狀態：已載入初始狀態（僅預先固定 Day 3 迪士尼與 Day 4 棒球）。點擊「單步裝箱」或「自動播放演示」開始分配！</span>
+        <span id="greedyCompleteBadge" class="hidden px-3 py-1 rounded-full bg-emerald-600 text-white font-bold text-xs shrink-0 ml-3">
+          ✓ 13 / 13 項分配完成！
+        </span>
+      </div>
+
+      <!-- Split Layout: Left Unassigned Candidate Pool + Right 6 Day Bins -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Unassigned Pool (4 cols) -->
+        <div class="card p-4 lg:col-span-4 flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div>
+              <h3 class="font-bold text-base text-[#2B3A4A]">尚未分配的入選景點</h3>
+              <p class="text-[11px] text-slate-500">Stage 01 入選之非必要景點池</p>
+            </div>
+            <span id="unassignedCountBadge" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-mono text-xs font-bold">
+              剩餘 13 項
+            </span>
+          </div>
+          <div id="unassignedPoolList" class="mt-3 space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: 6 Day Bins (8 cols) -->
+        <div id="dayBinsGrid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: Stage 03 TSP + 2-opt + Feedback ================= -->
+    <section id="panel-3" class="hidden space-y-6">
+<style>.stage3-formula-grid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}@media(min-width:768px){.stage3-formula-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.stage3-formula-grid>div:nth-child(-n+2){grid-column:span 6}.stage3-formula-grid>div:nth-child(3){grid-column:span 4}.stage3-formula-grid>div:nth-child(4){grid-column:span 5}.stage3-formula-grid>div:nth-child(5){grid-column:span 3}}</style><div class="card p-4 bg-[#FAF8F5] space-y-2"><h2 class="font-bold text-base" style="color:#927BB5">公式與符號說明</h2><div class="stage3-formula-grid text-sm"><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>TSP 與 NN</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>TSP：min ΣᵢΣⱼ c<sub>ij</sub>z<sub>ij</sub></div><div>NN：v<sub>next</sub> = argmin<sub>j ∈ U</sub> c<sub>ij</sub></div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">i、j：路線節點（0 為上野住宿起訖點）</div><div class="leading-relaxed">c<sub>ij</sub>：節點間模擬交通時間</div><div class="leading-relaxed">z<sub>ij</sub>：是否採用該連接（0 或 1）</div><div class="leading-relaxed">v<sub>next</sub>：下一個節點</div><div class="leading-relaxed">Visited：已訪問節點集合</div><div class="leading-relaxed">U：尚未訪問且符合固定活動限制的候選節點集合</div><div class="leading-relaxed">argmin：取得最小成本所對應的節點。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>2-opt 交換</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>Δ = (c<sub>AC</sub> + c<sub>BD</sub>) − (c<sub>AB</sub> + c<sub>CD</sub>)</div><div>接受交換：Δ &lt; 0</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">A、B、C、D：交換涉及的四個節點</div><div class="leading-relaxed">c<sub>AB</sub> 等：兩節點間交通時間</div><div class="leading-relaxed">Δ：新成本減舊成本</div><div class="leading-relaxed">Δ &lt; 0 表示交換可降低交通時間。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>時間可行性</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>S<sub>d</sub> + R<sub>d</sub> + L<sub>d</sub> + W<sub>d</sub> ≤ T<sub>d</sub> + F<sub>d</sub></div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">d：旅遊日</div><div class="leading-relaxed">S<sub>d</sub>：景點停留總時間</div><div class="leading-relaxed">R<sub>d</sub>：休息</div><div class="leading-relaxed">L<sub>d</sub>：交通</div><div class="leading-relaxed">W<sub>d</sub>：額外等待</div><div class="leading-relaxed">T<sub>d</sub>：原始總時間</div><div class="leading-relaxed">F<sub>d</sub>：允許延長時間，均以 hr 計。本演示數值採 W<sub>d</sub> = 0。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>景點替換（Local Search－Replace）</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>S′ = (S ∖ {i}) ∪ {j}</div><div>ΔV = v<sub>j</sub> − v<sub>i</sub></div><div>ΔH<sub>d</sub> = (t<sub>j</sub> − t<sub>i</sub>) + (L′<sub>d</sub> − L<sub>d</sub>)</div><div>B<sub>d</sub> = T<sub>d</sub> − (S<sub>d</sub> + R<sub>d</sub> + L<sub>d</sub> + W<sub>d</sub>)</div><div>啟動：B<sub>d</sub> ≥ 0.50 hr</div><div>接受：ΔV &gt; 0 且 ΔH<sub>d</sub> ≤ B<sub>d</sub>，並符合所有限制</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">S、S′：替換前、後的入選景點集合</div><div class="leading-relaxed">i：移除景點；j：加入的未入選景點</div><div class="leading-relaxed">v：景點滿意度；t：景點停留時間</div><div class="leading-relaxed">ΔV：滿意度增量；ΔH<sub>d</sub>：每日實際總時間增量（休息及等待不變）</div><div class="leading-relaxed">L′<sub>d</sub>：替換後交通時間</div><div class="leading-relaxed">B<sub>d</sub>：原始剩餘時間（不含彈性）。依剩餘時間排序，候選依滿意度降序、同分依 ID；First Improvement 接受後重新檢查全部日期。無符合門檻日期或無可行改善即停止。</div></div></div><div class="bg-white rounded-lg border border-slate-200 p-3"><strong>交通改善率</strong><div class="mt-2 rounded-md bg-slate-100 p-2 space-y-1 text-sm font-mono text-[#2B3A4A] break-words"><div>Improvement = (L<sub>NN</sub> − L<sub>Final</sub>) / L<sub>NN</sub> × 100%</div></div><div class="mt-2 space-y-1.5"><div class="leading-relaxed">L<sub>NN</sub>：初始 NN 總交通時間</div><div class="leading-relaxed">L<sub>Final</sub>：回饋後總交通時間</div><div class="leading-relaxed">Improvement：相對初始 NN 的交通時間減少百分比。</div></div></div></div></div>
+      <!-- Top Mode Switcher -->
+      <div class="card p-5 bg-[#FAF8F5] space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <h2 class="font-bold text-lg">Stage 03：路線最佳化與回饋調整（TSP、NN＋2-opt）</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectMicroStage(curMicroKey)" class="px-3 py-2 border rounded-lg text-xs">↺ 重置</button>
+            <button id="microMode-nn" onclick="selectMicroStage('nn')" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#2B3A4A] text-white shadow cursor-pointer">
+              ① NN 細節模擬 (矩陣比小)
+            </button>
+            <button id="microMode-2opt" onclick="selectMicroStage('2opt')" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">
+              ② 2-opt 細節模擬 (邊交換變色)
+            </button>
+            <button id="microMode-fb" onclick="selectMicroStage('fb')" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">
+              ③ 回饋執行模擬（修復 → 延伸替換）
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-step Controller -->
+        <div class="pt-3 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div id="microStageTitle" class="text-sm font-bold text-[#3B6998]"></div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevMicroStep()" class="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg text-xs font-bold cursor-pointer">
+              ◀ 前一步
+            </button>
+            <span id="microStepIndicator" class="px-3 py-1.5 bg-slate-200 rounded-lg font-mono text-xs font-bold">Step 1 / 4</span>
+            <button onclick="nextMicroStep()" class="px-3 py-1.5 bg-[#5C8D76] hover:bg-[#4A7561] text-white rounded-lg text-xs font-bold cursor-pointer">
+              後一步 ▶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Micro Simulation Workspace -->
+      <div class="micro-layout">
+        <!-- Left: Dynamic SVG Topology -->
+        <div class="card p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 id="svgBoxTitle" class="font-bold text-base">Day 4 節點連線動態演示</h3>
+            <span id="svgCostBadge" class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-purple-100 text-purple-900">目前成本：0.00 hr</span>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl border border-slate-200 p-2 flex-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <!-- Miniature Before-Swap Reference Card (Shown only in 2-opt mode) -->
+            <div id="beforeMiniWrapper" class="hidden w-full sm:w-[42%] bg-white rounded-lg border border-slate-300/90 p-1.5 shadow-xs flex flex-col items-center">
+              <div id="beforeMiniTitle" class="text-[11px] font-bold text-slate-600 mb-0.5">交換前原圖</div>
+              <svg id="beforeMiniSvg" viewBox="0 0 420 310" class="w-full h-auto max-h-[210px]"></svg>
+              <div class="text-[10px] text-slate-600 font-semibold mt-0.5">黑色實線＝交換前完整路線</div>
+            </div>
+            <!-- Main Graph -->
+            <div id="mainSvgWrapper" class="w-full flex flex-col items-center">
+              <div id="mainSvgSubtitle" class="hidden text-[11px] font-bold text-emerald-800 mb-0.5">交換後新路線（含移除邊示意）</div>
+              <svg id="microSvg" viewBox="0 0 420 310" class="w-full h-auto max-h-[210px]"></svg>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 text-center mt-2">景點位置依大致地理方向示意（上北下南），非等比例地圖；交通時間採模擬數據。</p>
+          <div class="flex flex-wrap justify-center gap-3 text-[11px] text-slate-600 mt-3">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-emerald-500 bg-[#3B6998] inline-block"></span> 已選節點</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full border border-dashed border-slate-400 bg-slate-200 inline-block"></span> 未選節點</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[#2B3A4A] inline-block"></span> 保留邊</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 border-t-2 border-dashed border-rose-500 inline-block"></span> 移除邊</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-emerald-600 inline-block"></span> 新增邊</span>
+          </div>
+        </div>
+
+        <!-- Right: Highlighted Distance Matrix & Step-by-Step Decision Log -->
+        <div class="card p-3 flex flex-col space-y-4 self-start">
+          <div id="microContextTableBox" class="overflow-x-auto"></div>
+          <div>
+            <h3 class="font-bold text-base mb-2">求解紀錄與判斷公式</h3>
+            <div id="microLogBox" class="p-4 rounded-xl bg-slate-800 text-slate-100 text-xs font-mono leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Full 6-Day Overview Table -->
+      <div class="card p-5 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-base">六天行程總表（已完成階段的預設紀錄）</h3>
+          <div id="overallTravelSummary" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-800"></div>
+        </div>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead style="color:#344D63;text-align:center"><tr><th rowspan="3" style="background:#62778A;color:white;padding:10px">日期</th><th rowspan="3" style="background:#62778A;color:white;padding:10px">造訪順序（往返 JR 上野站）</th><th rowspan="3" style="background:#AAB9C8;padding:8px">用餐休息</th><th colspan="2" style="background:#A4C7B7;padding:8px;border-left:2px solid white">景點停留</th><th colspan="2" style="background:#C4B4DB;padding:8px;border-left:2px solid white">交通</th><th colspan="2" style="background:#E9C88E;padding:8px;border-left:2px solid white">彈性時間</th><th colspan="5" style="background:#A9C2DF;padding:8px;border-left:2px solid white">總計</th><th rowspan="3" style="background:#62778A;color:white;padding:8px">可行性檢查</th></tr><tr><th rowspan="2" style="background:#C4DDD0;padding:6px;border-top:1px solid white;white-space:nowrap">預留</th><th rowspan="2" style="background:#C4DDD0;padding:6px;border-top:1px solid white;white-space:nowrap">實際</th><th rowspan="2" style="background:#D9CDE9;padding:6px;border-top:1px solid white;white-space:nowrap">預留</th><th rowspan="2" style="background:#D9CDE9;padding:6px;border-top:1px solid white;white-space:nowrap">實際</th><th rowspan="2" style="background:#F5DDB4;padding:6px;border-top:1px solid white;white-space:nowrap">預留</th><th rowspan="2" style="background:#F5DDB4;padding:6px;border-top:1px solid white;white-space:nowrap">已用</th><th rowspan="2" style="background:#A9C2DF;padding:6px;white-space:nowrap">實際總計</th><th colspan="2" style="background:#B6CBE2;padding:6px">原始時間</th><th colspan="2" style="background:#D0DEEE;padding:6px">最大時間</th></tr><tr><th style="background:#C6D8ED;padding:6px;white-space:nowrap;border-top:1px solid white">上限</th><th style="background:#C6D8ED;padding:6px;white-space:nowrap;border-top:1px solid white">剩餘時間</th><th style="background:#E4EDF6;padding:6px;white-space:nowrap;border-top:1px solid white">上限</th><th style="background:#E4EDF6;padding:6px;white-space:nowrap;border-top:1px solid white">剩餘時間</th></tr></thead>
+          <tbody id="tspScheduleBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+        <p class="text-xs text-slate-600 mt-3">* 預留交通為初始估計；Day 2、5 的交通硬性上限為 3 hr（非額外增加的時間），彈性時間由停留與交通共用。<br>Day 3、4 不適用一般交通上限，仍須符合每日總時間及固定活動限制。<br>Day 6 交通上限 0.5 hr。<br>表中符合僅指模擬停留、休息及交通時間檢查；棒球 17:00–21:00、營業時間及額外等待未在此表逐時驗證。<br>機場交通不計入。</p>
+        <p style="font-size:13px;line-height:1.7;margin-top:12px;color:#475569">彈性時間未納入 Stage 01 初始容量，僅供後續停留及交通調整共用。<br>最大上限＝原始上限＋預留彈性時間。<br>剩餘時間＝各時間上限－實際總計（正值為節餘；原始時間負值表示需使用彈性時間，最大時間負值表示超限）。<br>剩餘時間分散於各日，不可直接合併。<br>Day 3 為迪士尼專屬日。<br>Day 6 仍受交通及返程限制，且最短未入選景點停留時間 1.50 hr 大於原始可行解剩餘 1.30 hr，無法直接新增景點。<br>取得可行解（217 分）後，逐日檢查原始剩餘時間 ≥ 0.50 hr；排除抵達日及專屬日。替換不額外使用彈性時間，接受後重新檢查。門檻為自訂啟發式規則。</p>
+      </div>
+      <div id="stage3Results" hidden></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ================= 1. 簡報完整模擬數據 =================
+    const SPOTS = [
+      { id: 1,  cat: '爸爸', name: '東京巨蛋棒球比賽★', area: '水道橋', dur: 4.0, s: [5,2,4,2], total: 13, req: true },
+      { id: 2,  cat: '爸爸', name: 'Alpen TOKYO', area: '新宿', dur: 1.5, s: [5,3,3,2], total: 13, req: false },
+      { id: 3,  cat: '爸爸', name: '野球殿堂博物館', area: '水道橋', dur: 1.0, s: [5,2,4,2], total: 13, req: false },
+      { id: 4,  cat: '爸爸', name: '秋葉原', area: '秋葉原', dur: 2.0, s: [5,3,5,3], total: 16, req: false },
+      { id: 5,  cat: '媽媽', name: 'UNIQLO 銀座店', area: '銀座', dur: 1.5, s: [3,5,2,3], total: 13, req: false },
+      { id: 6,  cat: '媽媽', name: 'Bic Camera 新宿東口店', area: '新宿', dur: 1.5, s: [4,5,3,3], total: 15, req: false },
+      { id: 7,  cat: '媽媽', name: '上野藥妝採買', area: '上野', dur: 1.0, s: [2,5,1,2], total: 10, req: false },
+      { id: 8,  cat: '媽媽', name: '東京車站一番街', area: '東京車站', dur: 1.5, s: [3,5,4,5], total: 17, req: false },
+      { id: 9,  cat: '弟弟', name: '國立科學博物館', area: '上野', dur: 2.0, s: [4,3,5,4], total: 16, req: false },
+      { id: 10, cat: '弟弟', name: '東京樂高探索中心', area: '台場', dur: 2.5, s: [3,3,5,4], total: 15, req: false },
+      { id: 11, cat: '弟弟', name: '上野動物園', area: '上野', dur: 3.0, s: [4,4,5,5], total: 18, req: false },
+      { id: 12, cat: '弟弟', name: 'Pokémon Center 晴空塔店', area: '押上', dur: 1.0, s: [3,3,5,4], total: 15, req: false },
+      { id: 13, cat: '妹妹', name: '東京迪士尼樂園★', area: '舞濱', dur: 7.0, s: [4,4,5,5], total: 18, req: true },
+      { id: 14, cat: '妹妹', name: '墨田水族館', area: '押上', dur: 1.5, s: [3,4,4,5], total: 16, req: false },
+      { id: 15, cat: '妹妹', name: '三麗鷗彩虹樂園', area: '多摩', dur: 4.0, s: [2,4,3,5], total: 14, req: false },
+      { id: 16, cat: '妹妹', name: 'Kiddy Land 原宿店', area: '原宿', dur: 1.0, s: [2,4,4,5], total: 15, req: false },
+      { id: 17, cat: '全家', name: '淺草寺', area: '淺草', dur: 1.0, s: [4,4,3,3], total: 14, req: false },
+      { id: 18, cat: '全家', name: '東京晴空塔', area: '押上', dur: 1.5, s: [4,4,4,4], total: 16, req: false },
+      { id: 19, cat: '全家', name: '東京鐵塔', area: '港區', dur: 1.5, s: [4,4,3,4], total: 15, req: false },
+      { id: 20, cat: '全家', name: '明治神宮', area: '原宿', dur: 1.5, s: [4,4,2,3], total: 13, req: false },
+      { id: 21, cat: '全家', name: '台場海濱公園', area: '台場', dur: 2.0, s: [4,4,4,4], total: 16, req: false },
+      { id: 22, cat: '全家', name: '東京都廳展望室', area: '新宿', dur: 1.0, s: [3,3,3,3], total: 12, req: false },
+      { id: 23, cat: '全家', name: '新宿御苑', area: '新宿', dur: 1.5, s: [3,4,4,4], total: 15, req: false }
+    ];
+
+    // ================= 2. 渲染候選表格 =================
+    function renderCandidates() {
+      const tbody = document.getElementById('candidateTableBody');
+      const badgeMap = {
+        '爸爸': 'badge-dad', '媽媽': 'badge-mom', '弟弟': 'badge-bro', '妹妹': 'badge-sis', '全家': 'badge-all'
+      };
+      tbody.innerHTML = SPOTS.map(item => `
+        <tr class="${item.req ? 'bg-amber-50/70 font-medium' : 'hover:bg-slate-50'}">
+          <td class="py-2.5 px-4 font-mono text-xs">${String(item.id).padStart(2, '0')}</td>
+          <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeMap[item.cat]}">${item.cat}</span></td>
+          <td class="py-2.5 px-4">${item.name}</td>
+          <td class="py-2.5 px-4 text-slate-600">${item.area}</td>
+          <td class="py-2.5 px-4 text-right font-mono">${item.dur.toFixed(1)}</td>
+          <td class="py-2.5 px-4 text-center">${item.s[0]}</td>
+          <td class="py-2.5 px-4 text-center">${item.s[1]}</td>
+          <td class="py-2.5 px-4 text-center">${item.s[2]}</td>
+          <td class="py-2.5 px-4 text-center">${item.s[3]}</td>
+          <td class="py-2.5 px-4 text-right font-bold text-[#2B3A4A]">${item.total}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ================= 3. Stage 01: DP 箭頭動畫與求解 =================
+    let fullDpTable = [];
+    let fullTakeTable = [];
+    let optSpotsList = [];
+    let dpDemoCursor = { j: 0, w: 0 };
+    let dpBacktrackShown = false;
+
+    function solveKnapsack(totalCapHr) {
+      document.getElementById("dpCapFormula").textContent=totalCapHr.toFixed(1);
+      const reqSpots = SPOTS.filter(s => s.req);
+      optSpotsList = SPOTS.filter(s => !s.req);
+      const reqTime = reqSpots.reduce((acc, s) => acc + s.dur, 0);
+      const reqScore = reqSpots.reduce((acc, s) => acc + s.total, 0);
+
+      const remCapHr = Math.max(0, totalCapHr - reqTime);
+      const W = Math.round(remCapHr * 2);
+      const N = optSpotsList.length;
+      document.getElementById('dpRangeSource').textContent = `(${totalCapHr.toFixed(1)} − ${reqTime}) × 2 = ${W}`;
+      document.getElementById('dpRangeW').textContent = `w = 0, 1, …, ${W}`;
+      document.getElementById('dpRangeSize').textContent = `完整矩陣：${N+1} 列 × ${W+1} 欄（含 0）；終點 DP(${N}, ${W})。`;
+
+      fullDpTable = Array.from({ length: N + 1 }, () => Array(W + 1).fill(0));
+      fullTakeTable = Array.from({ length: N + 1 }, () => Array(W + 1).fill(false));
+
+      for (let j = 1; j <= N; j++) {
+        const item = optSpotsList[j - 1];
+        const a = Math.round(item.dur * 2);
+        const val = item.total;
+        for (let w = 0; w <= W; w++) {
+          if (a <= w && fullDpTable[j - 1][w - a] + val > fullDpTable[j - 1][w]) {
+            fullDpTable[j][w] = fullDpTable[j - 1][w - a] + val;
+            fullTakeTable[j][w] = true;
+          } else {
+            fullDpTable[j][w] = fullDpTable[j - 1][w];
+          }
+        }
+      }
+
+      // 回溯完整路徑
+      let currW = W;
+      const chosenOpt = [];
+      const traceLines = [];
+      for (let j = N; j >= 1; j--) {
+        const item = optSpotsList[j - 1];
+        const a = Math.round(item.dur * 2);
+        if (fullTakeTable[j][currW]) {
+          chosenOpt.push(item);
+          traceLines.push(`ID ${String(item.id).padStart(2,'0')} ${item.name} (w=${currW}→${currW - a}, +${item.total}分) → 【選入】`);
+          currW -= a;
+        } else {
+          traceLines.push(`ID ${String(item.id).padStart(2,'0')} ${item.name} (w=${currW}) → 略過`);
+        }
+      }
+
+      const allChosen = [...reqSpots, ...chosenOpt].sort((a, b) => a.id - b.id);
+      const totalScore = reqScore + fullDpTable[N][W];
+      const usedTime = allChosen.reduce((acc, s) => acc + s.dur, 0);
+
+      document.getElementById('dpSelectedCount').textContent = `${allChosen.length} / 23`;
+      document.getElementById('dpTotalScore').textContent = `${totalScore} 分`;
+      document.getElementById('dpFormulaText').textContent = `${reqScore} (必要) + DP(${N}, ${W}) = ${totalScore}`;
+      document.getElementById('dpUsedTime').textContent = `${usedTime.toFixed(1)} hr`;
+      document.getElementById('dpRemainTime').textContent = `剩餘容量：${(totalCapHr - usedTime).toFixed(1)} hr`;
+
+      const cats = ['爸爸', '媽媽', '弟弟', '妹妹'];
+      const okAll = cats.every(c => allChosen.some(s => s.cat === c));
+      const checkEl = document.getElementById('dpConstraintCheck');
+      checkEl.className = okAll ? 'text-sm font-bold text-emerald-700 mt-1' : 'text-sm font-bold text-rose-600 mt-1';
+      checkEl.textContent = okAll ? '✓ 必要活動與四成員偏好皆符合' : '⚠ 部分成員偏好類別未滿足，需加約束';
+
+      document.getElementById('backtrackTraceBox').innerHTML =
+        `<div class="font-bold mb-1">從終點狀態 DP(${N}, ${W}) = ${fullDpTable[N][W]} 逆向回溯：</div>` +
+        traceLines.map(l => `<div>${l}</div>`).join('');
+
+      const memberNames = ['爸爸', '媽媽', '弟弟', '妹妹'];
+      const memberColors = ['bg-[#3B6998]', 'bg-[#C59B6D]', 'bg-[#5C8D76]', 'bg-[#805AD5]'];
+      const maxPossible = allChosen.length * 5;
+      document.getElementById("memberMaxExplain").textContent = `個人理論滿分＝入選景點數 ${allChosen.length} × 每景點最高 5 分＝${maxPossible} 分。`;
+      document.getElementById('memberBars').innerHTML = memberNames.map((m, idx) => {
+        const sc = allChosen.reduce((acc, s) => acc + s.s[idx], 0);
+        const pct = maxPossible > 0 ? Math.min(100, Math.round((sc / maxPossible) * 100)) : 0;
+        return `
+          <div class="flex items-center gap-3">
+            <span class="w-10 font-semibold">${m}</span>
+            <div class="flex-1 bg-slate-200 rounded-full h-3 overflow-hidden">
+              <div class="${memberColors[idx]} h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <span class="w-16 text-right font-mono font-bold">${sc} / ${maxPossible}</span>
+          </div>
+        `;
+      }).join('');
+
+      const chosenIds = new Set(allChosen.map(s => s.id));
+      document.getElementById('dpSelectedListBody').innerHTML = SPOTS.map(s => `
+        <tr class="${s.req ? 'bg-amber-50' : ''}" style="${chosenIds.has(s.id) ? '' : 'text-decoration:line-through;color:#64748b;background:#f8fafc'}">
+          <td class="py-1 px-1.5 font-mono">${String(s.id).padStart(2, '0')}</td>
+          <td class="py-1 px-1.5 font-medium">${s.name}</td>
+          <td class="py-1 px-1.5 text-slate-500">${s.area}</td>
+          <td class="py-1 px-1.5 text-right font-mono">${s.dur.toFixed(1)}</td>
+          <td class="py-1 px-1.5 text-right font-bold">${s.total}</td>
+        </tr>
+      `).join('');
+
+      renderDpArrowSvg();
+    }
+
+    function selectDpCell(r, c) {
+      dpBacktrackShown = false;
+      document.getElementById('backtrackTraceBox').classList.add('hidden');
+      dpDemoCursor = { j: r, w: c };
+      updateDpStepIndicator();
+      updateDpLogForCursor();
+      renderDpArrowSvg();
+    }
+
+    function getLocalChosenForCell(targetR, targetC) {
+      const chosenRows = new Set();
+      const chosenItems = [];
+      let tw = targetC;
+      for (let r = targetR; r >= 1; r--) {
+        const item = optSpotsList[r - 1];
+        const a = Math.round(item.dur * 2);
+        if (fullTakeTable[r][tw]) {
+          chosenRows.add(r);
+          chosenItems.unshift(item);
+          tw -= a;
+        }
+      }
+      return { chosenRows, chosenItems };
+    }
+
+    function renderDpArrowSvg() {
+      const maxRow = 4; // j=0..4 (初始, Alpen, 野球殿堂, 秋葉原, UNIQLO)
+      const maxCol = 8; // w=0..8 (0 ~ 4.0 hr)
+      const { j: curJ, w: curW } = dpDemoCursor;
+
+      // Determine which cell's local selection to highlight
+      const evalR = dpBacktrackShown ? 4 : (curJ >= 1 ? curJ : 4);
+      const evalC = dpBacktrackShown ? 8 : (curJ >= 1 ? curW : 8);
+      const { chosenRows, chosenItems } = getLocalChosenForCell(evalR, evalC);
+
+      // Update #localCellCompositionBox
+      const boxEl = document.getElementById('localCellCompositionBox');
+      if (boxEl) {
+        const capLabel = (evalC * 0.5).toFixed(1);
+        const scoreVal = fullDpTable[evalR][evalC];
+        const rowLabel = evalR === 0 ? '初始' : `前 ${evalR} 項景點`;
+        if (chosenItems.length === 0) {
+          boxEl.innerHTML = `
+            <div class="font-bold text-slate-700">📌 局部格子檢視（${rowLabel}，容量 ${capLabel} hr ＝ ${scoreVal} 分）：</div>
+            <div class="text-slate-500">目前容量不足以放入任何景點（0 項選入）｜可直接點擊上方任一格子切換檢視</div>
+          `;
+        } else {
+          const catPill = {
+            '爸爸': 'bg-[#3B6998] text-white',
+            '媽媽': 'bg-[#C59B6D] text-white',
+            '弟弟': 'bg-[#5C8D76] text-white',
+            '妹妹': 'bg-[#805AD5] text-white',
+            '全家': 'bg-slate-600 text-white'
+          };
+          const pills = chosenItems.map(it =>
+            `<span class="px-2 py-1 rounded-md font-bold shadow-xs ${catPill[it.cat] || 'bg-emerald-700 text-white'}">
+              0${it.id} ${it.name} (${it.dur}h｜${it.total}分)
+            </span>`
+          ).join('<span class="font-bold text-emerald-800 mx-0.5">＋</span>');
+          boxEl.innerHTML = `
+            <div class="font-bold text-emerald-950 shrink-0">📌 局部格子（${rowLabel}，${capLabel} hr ＝ ${scoreVal} 分）目前選中：</div>
+            <div class="flex flex-wrap items-center gap-1">${pills}</div>
+          `;
+        }
+      }
+
+      const startX = 185;
+      const startY = 52;
+      const cellW = 71;
+      const cellH = 60;
+
+      let arrows = [];
+      let hlMap = new Map();
+
+      if (dpBacktrackShown) {
+        let tw = 8;
+        hlMap.set(`4-8`, 'win');
+        for (let r = maxRow; r >= 1; r--) {
+          const item = optSpotsList[r - 1];
+          const a = Math.round(item.dur * 2);
+          if (fullTakeTable[r][tw]) {
+            arrows.push({ from: { r, c: tw }, to: { r: r - 1, c: tw - a }, color: '#059669', dashed: false, label: `選入(-${item.dur}h)` });
+            hlMap.set(`${r - 1}-${tw - a}`, 'win');
+            tw -= a;
+          } else {
+            arrows.push({ from: { r, c: tw }, to: { r: r - 1, c: tw }, color: '#64748B', dashed: true, label: '略過' });
+            hlMap.set(`${r - 1}-${tw}`, 'skip');
+          }
+        }
+      } else if (curJ >= 1 && curW >= 0) {
+        hlMap.set(`${curJ}-${curW}`, 'target');
+        hlMap.set(`${curJ - 1}-${curW}`, 'blue');
+        const notTakeVal = fullDpTable[curJ - 1][curW];
+        arrows.push({ from: { r: curJ - 1, c: curW }, to: { r: curJ, c: curW }, color: '#2563EB', dashed: true, label: `不選:${notTakeVal}` });
+
+        const item = optSpotsList[curJ - 1];
+        const a = Math.round(item.dur * 2);
+        if (curW >= a) {
+          hlMap.set(`${curJ - 1}-${curW - a}`, 'amber');
+          const prevVal = fullDpTable[curJ - 1][curW - a];
+          arrows.push({
+            from: { r: curJ - 1, c: curW - a },
+            to: { r: curJ, c: curW },
+            color: '#D97706',
+            dashed: false,
+            label: `選入:${prevVal}+${item.total}=${prevVal + item.total}`
+          });
+        }
+      }
+
+      let svg = `
+        <defs>
+          <marker id="dp-arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2563EB"/></marker>
+          <marker id="dp-arr-amber" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#D97706"/></marker>
+          <marker id="dp-arr-green" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#059669"/></marker>
+          <marker id="dp-arr-gray" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748B"/></marker>
+        </defs>
+      `;
+
+      // Headers
+      svg += `<rect x="10" y="10" width="${startX - 16}" height="36" rx="6" fill="#2B3A4A" />`;
+      svg += `<text x="${10 + (startX - 16)/2}" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">j：景點 / w：容量</text>`;
+
+      for (let c = 0; c <= maxCol; c++) {
+        const x = startX + c * cellW;
+        const isFocusCol = c === evalC;
+        svg += `<rect x="${x + 2}" y="10" width="${cellW - 4}" height="36" rx="6" fill="${isFocusCol ? '#D97706' : '#2B3A4A'}" />`;
+        svg += `<text x="${x + cellW/2}" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">w = ${c}</text><text x="${x + cellW/2}" y="39" text-anchor="middle" fill="#FFFFFF" font-size="10">${(c * 0.5).toFixed(1)} hr</text>`;
+      }
+
+      // Rows
+      for (let r = 0; r <= maxRow; r++) {
+        const y = startY + r * cellH;
+        const isRowChosen = chosenRows.has(r);
+        const title = r === 0 ? 'j=0｜初始' : `j=${r}｜${String(optSpotsList[r-1].id).padStart(2,'0')} ${optSpotsList[r-1].name.slice(0,6)}`;
+        const sub = r === 0 ? '0 hr / 0 分' : `${optSpotsList[r-1].dur}h / ${optSpotsList[r-1].total}分`;
+
+        // Left row header highlights in green when selected in the current local cell!
+        const rowBg = isRowChosen ? '#D1FAE5' : '#FFFFFF';
+        const rowStroke = isRowChosen ? '#059669' : '#CBD5E1';
+        const rowSw = isRowChosen ? 2.2 : 1.2;
+
+        svg += `<rect x="10" y="${y + 3}" width="${startX - 16}" height="${cellH - 6}" rx="6" fill="${rowBg}" stroke="${rowStroke}" stroke-width="${rowSw}" />`;
+        svg += `<text x="18" y="${y + 25}" fill="${isRowChosen ? '#065F46' : '#1E293B'}" font-size="11" font-weight="bold">${title}</text>`;
+        svg += `<text x="18" y="${y + 42}" fill="${isRowChosen ? '#047857' : '#64748B'}" font-size="10" font-weight="${isRowChosen ? 'bold' : 'normal'}">${sub}</text>`;
+
+        if (isRowChosen) {
+          svg += `<rect x="${startX - 48}" y="${y + 31}" width="36" height="17" rx="4" fill="#059669" />`;
+          svg += `<text x="${startX - 30}" y="${y + 43}" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">✓選中</text>`;
+        }
+
+        for (let c = 0; c <= maxCol; c++) {
+          const x = startX + c * cellW;
+          const isFilled = (curJ === 0) || (r < curJ) || (r === curJ && c <= curW);
+          const val = isFilled ? fullDpTable[r][c] : '·';
+          const hType = hlMap.get(`${r}-${c}`);
+
+          let fill = '#FFFFFF', stroke = '#CBD5E1', sw = 1.2, tFill = '#1E293B';
+          if (hType === 'target') { fill = '#1E293B'; stroke = '#F59E0B'; sw = 3; tFill = '#FFFFFF'; }
+          else if (hType === 'blue') { fill = '#DBEAFE'; stroke = '#2563EB'; sw = 2.5; tFill = '#1E40AF'; }
+          else if (hType === 'amber') { fill = '#FEF3C7'; stroke = '#D97706'; sw = 2.5; tFill = '#92400E'; }
+          else if (hType === 'win') { fill = '#D1FAE5'; stroke = '#059669'; sw = 3; tFill = '#065F46'; }
+          else if (hType === 'skip') { fill = '#E2E8F0'; stroke = '#64748B'; sw = 2; tFill = '#475569'; }
+          else if (!isFilled) { fill = '#F8FAFC'; tFill = '#CBD5E1'; }
+
+          const clickAttr = r >= 1 ? `onclick="selectDpCell(${r}, ${c})" style="cursor:pointer;"` : '';
+          svg += `<g ${clickAttr}>`;
+          svg += `<rect x="${x + 3}" y="${y + 3}" width="${cellW - 6}" height="${cellH - 6}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+          svg += `<text x="${x + cellW/2}" y="${y + cellH/2 + 5}" text-anchor="middle" fill="${tFill}" font-size="15" font-weight="bold" font-family="monospace">${val}</text>`;
+          svg += `</g>`;
+        }
+      }
+
+      // Arrows
+      arrows.forEach(ar => {
+        const x1 = startX + ar.from.c * cellW + cellW / 2;
+        const y1 = startY + ar.from.r * cellH + cellH / 2;
+        const x2 = startX + ar.to.c * cellW + cellW / 2;
+        const y2 = startY + ar.to.r * cellH + cellH / 2;
+
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const pad = 19;
+        const sx = x1 + (dx / len) * pad, sy = y1 + (dy / len) * pad;
+        const ex = x2 - (dx / len) * pad, ey = y2 - (dy / len) * pad;
+
+        let marker = 'url(#dp-arr-amber)';
+        if (ar.color === '#2563EB') marker = 'url(#dp-arr-blue)';
+        if (ar.color === '#059669') marker = 'url(#dp-arr-green)';
+        if (ar.color === '#64748B') marker = 'url(#dp-arr-gray)';
+
+        svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${ar.color}" stroke-width="2.8" ${ar.dashed ? 'stroke-dasharray="5,3"' : ''} marker-end="${marker}" />`;
+
+        if (ar.label) {
+          const mx = (sx + ex) / 2;
+          const my = (sy + ey) / 2 - 8;
+          const bw = ar.label.length * 9 + 14;
+          svg += `<rect x="${mx - bw/2}" y="${my - 12}" width="${bw}" height="18" rx="9" fill="${ar.color}" />`;
+          svg += `<text x="${mx}" y="${my + 1}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${ar.label}</text>`;
+        }
+      });
+
+      document.getElementById('dpArrowSvg').innerHTML = svg;
+    }
+
+    function updateDpStepIndicator() {
+      const el = document.getElementById('dpStepIndicator');
+      if (!el) return;
+      document.getElementById('dpFinalResults').hidden = false;
+      document.getElementById('dpListWrap').hidden = false;
+      document.querySelector('[onclick="prevDpCell()"]').disabled = !dpBacktrackShown && dpDemoCursor.j===1 && dpDemoCursor.w===0;
+      document.querySelector('[onclick="stepDpCell()"]').disabled = dpBacktrackShown || (dpDemoCursor.j===4 && dpDemoCursor.w===8);
+      if (dpBacktrackShown) {
+        el.textContent = '逆向回溯';
+      } else if (dpDemoCursor.j === 0) {
+        el.textContent = '已完成';
+      } else {
+        el.textContent = `j=${dpDemoCursor.j}, ${(dpDemoCursor.w * 0.5).toFixed(1)}h`;
+      }
+    }
+
+    function resetDpDemo() {
+      dpBacktrackShown = false;
+      document.getElementById('backtrackTraceBox').classList.add('hidden');
+      dpDemoCursor = { j: 1, w: 0 };
+      updateDpStepIndicator();
+      updateDpLogForCursor();
+      renderDpArrowSvg();
+    }
+
+    function prevDpCell() {
+      dpBacktrackShown = false;
+      document.getElementById('backtrackTraceBox').classList.add('hidden');
+      if (dpDemoCursor.j === 0) {
+        dpDemoCursor = { j: 4, w: 8 };
+      } else {
+        dpDemoCursor.w--;
+        if (dpDemoCursor.w < 0) {
+          if (dpDemoCursor.j > 1) {
+            dpDemoCursor.j--;
+            dpDemoCursor.w = 8;
+          } else {
+            dpDemoCursor = { j: 1, w: 0 };
+          }
+        }
+      }
+      updateDpStepIndicator();
+      updateDpLogForCursor();
+      renderDpArrowSvg();
+    }
+
+    function stepDpCell() {
+      if (dpBacktrackShown || (dpDemoCursor.j===4 && dpDemoCursor.w===8)) return;
+      dpBacktrackShown = false;
+      document.getElementById('backtrackTraceBox').classList.add('hidden');
+      if (dpDemoCursor.j === 0) {
+        dpDemoCursor = { j: 1, w: 0 };
+      } else {
+        dpDemoCursor.w++;
+        if (dpDemoCursor.w > 8) {
+          dpDemoCursor.w = 0;
+          dpDemoCursor.j++;
+          if (dpDemoCursor.j > 4) {
+            dpDemoCursor = { j: 4, w: 8 };
+            updateDpStepIndicator();
+            document.getElementById('dpFormulaLog').innerHTML =
+              `[填表演示完成] 前 4 項景點於 0～4.0 hr 區間已全部計算完畢！目前完整 DP 表的終點為 DP(${optSpotsList.length},${fullDpTable[0].length-1}) = ${fullDpTable.at(-1).at(-1)} 分。`;
+            renderDpArrowSvg();
+            return;
+          }
+        }
+      }
+      updateDpStepIndicator();
+      updateDpLogForCursor();
+      renderDpArrowSvg();
+    }
+
+    function jumpAkihabaraDemo() {
+      dpBacktrackShown = false;
+      document.getElementById('backtrackTraceBox').classList.add('hidden');
+      dpDemoCursor = { j: 3, w: 6 }; // 秋葉原 3.0 hr
+      updateDpStepIndicator();
+      updateDpLogForCursor();
+      renderDpArrowSvg();
+    }
+
+    function updateDpLogForCursor() {
+      const { j, w } = dpDemoCursor;
+      if (j < 1) return;
+      const item = optSpotsList[j - 1];
+      const a = Math.round(item.dur * 2);
+      const notTakeVal = fullDpTable[j - 1][w];
+      if (w < a) {
+        document.getElementById('dpFormulaLog').innerHTML =
+          `正在計算 <strong>DP(j=${j} [${item.name}], ${(w*0.5).toFixed(1)} hr)</strong>：<br>` +
+          `需要時間 ${item.dur} hr > 目前可用 ${(w*0.5).toFixed(1)} hr → 容量不足，藍色虛線直接繼承正上方值 = <strong>${notTakeVal} 分</strong>`;
+      } else {
+        const prevVal = fullDpTable[j - 1][w - a];
+        const takeVal = prevVal + item.total;
+        const chosen = takeVal > notTakeVal;
+        document.getElementById('dpFormulaLog').innerHTML =
+          `正在計算 <strong>DP(j=${j} [${item.name}], ${(w*0.5).toFixed(1)} hr)</strong>：<br>` +
+          `① 藍色箭頭（不選）：抄正上方 = <span class="text-sky-300 font-bold">${notTakeVal} 分</span> ｜ ` +
+          `② 橘色箭頭（選入）：往左扣 ${item.dur}h 查左上方 (${prevVal}) + 本景點 (${item.total}) = <span class="text-amber-300 font-bold">${takeVal} 分</span> → ` +
+          `取較大者 <span class="text-emerald-300 font-bold">${Math.max(notTakeVal, takeVal)} 分（${chosen ? '選入！' : '不選'}）</span>`;
+      }
+    }
+
+    function runDpBacktrack() {
+      dpDemoCursor = { j: 0, w: 0 };
+      dpBacktrackShown = true;
+      updateDpStepIndicator();
+      document.getElementById('backtrackTraceBox').classList.remove('hidden');
+      document.getElementById('dpFormulaLog').innerHTML =
+        `[回溯箭頭演示] 從最大滿意度找出實際入選景點。綠色斜向箭頭代表「數字比上方大 → 選入該景點並往左扣除時間」；灰色向上箭頭代表「數字沒變 → 略過直接往上退」。`;
+      renderDpArrowSvg();
+    }
+
+    // ================= 4. Stage 02: 地理貪婪 + 未分配清單池 =================
+    const GREEDY_STEPS = [
+      { day: 6, anchor: '上野', id: 7,  name: '上野藥妝採買', area: '上野', tag: '同區', dur: 1.0, rem: 1.0 },
+      { day: 6, anchor: '上野', id: 3,  name: '野球殿堂博物館', area: '水道橋', tag: '鄰區', dur: 1.0, rem: 0.0 },
+      { day: 4, anchor: '水道橋', id: 8, name: '東京車站一番街', area: '東京車站', tag: '鄰區', dur: 1.5, rem: 2.5 },
+      { day: 4, anchor: '水道橋', id: 2, name: 'Alpen TOKYO', area: '新宿', tag: '其他區', dur: 1.5, rem: 1.0 },
+      { day: 4, anchor: '水道橋', id: 12, name: 'Pokémon Center 晴空塔店', area: '押上', tag: '其他區', dur: 1.0, rem: 0.0 },
+      { day: 2, anchor: '淺草／押上', id: 14, name: '墨田水族館', area: '押上', tag: '同區', dur: 1.5, rem: 4.0 },
+      { day: 2, anchor: '淺草／押上', id: 18, name: '東京晴空塔', area: '押上', tag: '同區', dur: 1.5, rem: 2.5 },
+      { day: 2, anchor: '淺草／押上', id: 17, name: '淺草寺', area: '淺草', tag: '同區', dur: 1.0, rem: 1.5 },
+      { day: 2, anchor: '淺草／押上', id: 6, name: 'Bic Camera 新宿東口店', area: '新宿', tag: '其他區', dur: 1.5, rem: 0.0 },
+      { day: 5, anchor: '新宿', id: 23, name: '新宿御苑', area: '新宿', tag: '同區', dur: 1.5, rem: 3.5 },
+      { day: 5, anchor: '新宿', id: 22, name: '東京都廳展望室', area: '新宿', tag: '同區', dur: 1.0, rem: 2.5 },
+      { day: 5, anchor: '新宿', id: 16, name: 'Kiddy Land 原宿店', area: '原宿', tag: '鄰區', dur: 1.0, rem: 1.5 },
+      { day: 5, anchor: '新宿', id: 19, name: '東京鐵塔', area: '港區', tag: '其他區', dur: 1.5, rem: 0.0 }
+    ];
+
+    const GREEDY_REASONS = ["上野為固定錨點，優先同區。", "同區已無候選；鄰區中符合1 hr者取較小ID 03。", "水道橋同區已無候選；東京車站屬鄰區。", "鄰區已無可分配項目；其他區1.5 hr候選取較小ID 02。", "剩1 hr；其他區符合容量者取較小ID 12。", "週一排除新宿御苑；淺草／押上未分配總時間4 hr最大；同區1.5 hr取較小ID 14。", "同區剩餘候選中1.5 hr優先。", "同區剩餘1 hr景點。", "同區已清空，其他區符合1.5 hr者取較小ID 06；御苑週一不開放。", "新宿未分配總時間2.5 hr最大；同區較長者優先。", "同區剩餘1 hr景點。", "同區已清空，原宿為鄰區。", "剩餘港區景點符合1.5 hr容量。"];
+    let currentGreedyStep = 0;
+    let greedyTimer = null;
+
+    function renderGreedyBins() {
+      const bins = [
+        { day: 1, title: 'Day 1 (06/13 日)', sub: '抵達東京・入住上野', cap: 0, items: [] },
+        { day: 2, title: 'Day 2 (06/14 一)', sub: '錨點：淺草／押上 (排除週一休館御苑)', cap: 5.5, items: [] },
+        { day: 3, title: 'Day 3 (06/15 二)', sub: '舞濱・迪士尼專屬日', cap: 7.0, items: [{ name: '東京迪士尼樂園★', dur: 7.0, tag: '必要活動' }] },
+        { day: 4, title: 'Day 4 (06/16 三)', sub: '錨點：水道橋 (棒球 17:00)', cap: 8.0, items: [{ name: '東京巨蛋棒球比賽★', dur: 4.0, tag: '必要活動' }] },
+        { day: 5, title: 'Day 5 (06/17 四)', sub: '錨點：新宿', cap: 5.0, items: [] },
+        { day: 6, title: 'Day 6 (06/18 五)', sub: '錨點：上野 (12:00前結束)', cap: 2.0, items: [] }
+      ];
+
+      const assignedIds = new Set();
+      for (let i = 0; i < currentGreedyStep; i++) {
+        const st = GREEDY_STEPS[i];
+        assignedIds.add(st.id);
+        const b = bins.find(x => x.day === st.day);
+        if (b) b.items.push({ name: st.name, dur: st.dur, tag: st.tag, isLatest: i === currentGreedyStep - 1 });
+      }
+
+      // Render Unassigned Candidate Pool (sorted by ID)
+      const allPool = [...GREEDY_STEPS].sort((a, b) => a.id - b.id);
+      const remainingCount = allPool.filter(x => !assignedIds.has(x.id)).length;
+      document.getElementById('unassignedCountBadge').textContent = remainingCount === 0 ? '已全數分配 (0)' : `剩餘 ${remainingCount} 項`;
+      document.getElementById('unassignedCountBadge').className = remainingCount === 0
+        ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold'
+        : 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-mono text-xs font-bold';
+
+      document.getElementById('unassignedPoolList').innerHTML = allPool.map(item => {
+        const isAssigned = assignedIds.has(item.id);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-lg border text-xs transition-all ${
+            isAssigned
+              ? 'bg-slate-100 border-slate-200 text-slate-400 line-through opacity-60'
+              : 'bg-white border-slate-300 text-[#2B3A4A] shadow-xs'
+          }">
+            <div class="flex items-center gap-2 truncate pr-2">
+              <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 no-underline">${String(item.id).padStart(2,'0')}</span>
+              <span class="font-semibold truncate">${item.name}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${item.area}</span>
+              <span class="font-mono font-bold">${item.dur.toFixed(1)}h</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const isDone = currentGreedyStep >= GREEDY_STEPS.length;
+      document.getElementById('greedyCompleteBadge').classList.toggle('hidden', !isDone);
+
+      document.getElementById('dayBinsGrid').innerHTML = bins.map(b => {
+        const used = b.items.reduce((acc, x) => acc + x.dur, 0);
+        const pct = b.cap > 0 ? Math.min(100, Math.round((used / b.cap) * 100)) : 0;
+        const tagColors = {
+          '必要活動': 'bg-amber-100 text-amber-800',
+          '同區': 'bg-emerald-100 text-emerald-800',
+          '鄰區': 'bg-blue-100 text-blue-800',
+          '其他區': 'bg-slate-200 text-slate-700'
+        };
+        return `
+          <div class="card p-4 flex flex-col justify-between ${isDone && b.cap > 0 ? 'ring-1 ring-emerald-400' : ''}">
+            <div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-bold text-sm text-[#2B3A4A]">${b.title}</h4>
+                  <p class="text-[11px] text-slate-500">${b.sub}</p>
+                </div>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${used === b.cap && b.cap > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100'}">
+                  ${used.toFixed(1)} / ${b.cap.toFixed(1)} hr
+                </span>
+              </div>
+
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden my-2.5">
+                <div class="bg-[#5C8D76] h-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+
+              <ul class="space-y-1.5 mt-2">
+                ${b.items.length === 0 ? '<li class="text-xs text-slate-400 italic py-1.5">尚無分配景點</li>' :
+                  b.items.map(it => `
+                    <li class="flex items-center justify-between text-xs p-1.5 rounded border transition-all ${it.isLatest ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50 border-slate-200/80'}">
+                      <span class="font-medium truncate pr-2">${it.name}</span>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${tagColors[it.tag] || ''}">${it.tag}</span>
+                        <span class="font-mono text-slate-600">${it.dur.toFixed(1)}h</span>
+                      </div>
+                    </li>
+                  `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateGreedyIndicator() {
+      const el = document.getElementById('greedyStepIndicator');
+      if (el) el.textContent = `Step ${currentGreedyStep} / ${GREEDY_STEPS.length}`;
+      document.querySelector('[onclick="prevGreedy()"]').disabled = currentGreedyStep===0;
+      document.querySelector('[onclick="stepGreedy()"]').disabled = currentGreedyStep>=GREEDY_STEPS.length;
+      document.getElementById('greedyAutoBtn').disabled = currentGreedyStep>=GREEDY_STEPS.length;
+    }
+
+    function stopAutoGreedy() {
+      if (greedyTimer) {
+        clearInterval(greedyTimer);
+        greedyTimer = null;
+        document.getElementById('greedyAutoBtn').textContent = '⏩ 自動播放';
+      }
+    }
+
+    function resetGreedy() {
+      stopAutoGreedy();
+      currentGreedyStep = 0;
+      updateGreedyIndicator();
+      document.getElementById('greedyBannerText').innerHTML =
+        `[已重置為初始狀態] 左側「尚未分配的入選景點」共 13 個非必要景點待分配。`;
+      renderGreedyBins();
+    }
+
+    function prevGreedy() {
+      stopAutoGreedy();
+      if (currentGreedyStep <= 0) return;
+      currentGreedyStep--;
+      updateGreedyIndicator();
+      if (currentGreedyStep === 0) {
+        document.getElementById('greedyBannerText').innerHTML =
+          `[已退回初始狀態] 左側「尚未分配的入選景點」共 13 個非必要景點待分配。`;
+      } else {
+        const st = GREEDY_STEPS[currentGreedyStep - 1];
+        document.getElementById('greedyBannerText').innerHTML =
+          `退回至步驟 <strong>${currentGreedyStep} / ${GREEDY_STEPS.length}</strong>：目前剛將「<strong>${st.name}</strong>」放入 <strong>Day ${st.day}（錨點：${st.anchor}）</strong>。`;
+      }
+      renderGreedyBins();
+    }
+
+    function stepGreedy() {
+      if (currentGreedyStep >= GREEDY_STEPS.length) {
+        stopAutoGreedy();
+        return;
+      }
+      currentGreedyStep++;
+      updateGreedyIndicator();
+      const st = GREEDY_STEPS[currentGreedyStep - 1];
+      if (currentGreedyStep === GREEDY_STEPS.length) {
+        stopAutoGreedy();
+        document.getElementById('greedyBannerText').innerHTML =
+          `<strong>[全部完成！]</strong> 第 13 步將「<strong>${st.name}</strong>」移入 Day ${st.day} 後，左側候選名單已全數清空！請前往 <strong>Stage 03</strong> 檢視交通時間。`;
+      } else {
+        const prevCap = (st.rem + st.dur).toFixed(1);
+        document.getElementById('greedyBannerText').innerHTML =
+          `步驟 <strong>${currentGreedyStep} / ${GREEDY_STEPS.length}</strong>：Day ${st.day}（錨點：${st.anchor}）依【${st.tag}】選入「<strong>${st.name}</strong>」｜<code class="bg-blue-100 px-1.5 py-0.5 rounded font-mono text-blue-950">剩餘容量 C<sub>${st.day}</sub>' = ${prevCap} − ${st.dur.toFixed(1)} = ${st.rem.toFixed(1)} hr ≥ 0</code>`;
+      }
+      document.getElementById("greedyBannerText").innerHTML += `<div class="mt-2">選擇依據（預設紀錄）：${GREEDY_REASONS[currentGreedyStep-1]} 剩餘 ${st.rem.toFixed(1)} hr。</div>`;
+      renderGreedyBins();
+    }
+
+    function toggleAutoGreedy() {
+      if (greedyTimer) {
+        stopAutoGreedy();
+        return;
+      }
+      if (currentGreedyStep >= GREEDY_STEPS.length) {
+        return;
+      }
+      document.getElementById('greedyAutoBtn').textContent = '⏸ 暫停播放';
+      stepGreedy();
+      if (currentGreedyStep >= GREEDY_STEPS.length) { document.getElementById("greedyAutoBtn").textContent = "⏩ 自動播放"; return; }
+      greedyTimer = setInterval(() => {
+        if (currentGreedyStep >= GREEDY_STEPS.length) {
+          stopAutoGreedy();
+        } else {
+          stepGreedy();
+        }
+      }, 650);
+    }
+
+    function runFullGreedy() {
+      stopAutoGreedy();
+      currentGreedyStep = GREEDY_STEPS.length;
+      updateGreedyIndicator();
+      document.getElementById('greedyBannerText').innerHTML =
+        `<strong>[初始分配完成]</strong> 13 個非必要景點已全數從左側名單分配至六天容器（合計 15 項、27.5 hr）。`;
+      renderGreedyBins();
+    }
+
+    // ================= 5. Stage 03: 微觀 NN / 2-opt / 回饋 + 矩陣變色凸顯 =================
+    const MICRO_COORDS = {
+      '上野藥妝': {x:260,y:155,dy:25,color:'#527DA8',label:'07 上野藥妝'},
+      '科學博物館': {x:190,y:35,dy:-19,color:'#679C87',label:'09 科學博物館'},
+      '上野': { x: 260, y: 75, dy: -19, color: '#2B3A4A', label: '00 JR上野' },
+      '東京車站': { x: 219, y: 239, dy: 24, color: '#3B6998', label: '08 東京車站' },
+      'Alpen': { x: 65, y: 207, dy: 24, color: '#3B6998', label: '02 Alpen' },
+      'Pokémon': { x: 365, y: 111, dy: 25, color: '#5C8D76', label: '12 Pokémon' },
+      '野球殿堂': { x: 182, y: 120, dy: -19, color: '#805AD5', label: '03 野球殿堂' },
+      '棒球★': { x: 145, y: 151, dy: 25, color: '#D69E2E', label: '01 棒球比賽' },
+      '淺草寺': { x: 321, y: 48, dy: -19, color: '#5C8D76', label: '17 淺草寺' },
+      '晴空塔': { x: 350, y: 80, dy: -19, color: '#5C8D76', label: '18 晴空塔' }
+    };
+
+    const D4_NODES = [
+      { id: '0', label: '00 JR上野' },
+      { id: '1', label: '01 棒球比賽' },
+      { id: '2', label: '02 Alpen' },
+      { id: '8', label: '08 東京車站' },
+      { id: '12', label: '12 Pokémon' }
+    ];
+
+    const D4_DIST = {
+      '0':  { '0': '0.00', '1': '0.33', '2': '0.55', '8': '0.20', '12': '0.40' },
+      '1':  { '0': '0.33', '1': '0.00', '2': '0.40', '8': '0.30', '12': '0.50' },
+      '2':  { '0': '0.55', '1': '0.40', '2': '0.00', '8': '0.45', '12': '0.75' },
+      '8':  { '0': '0.20', '1': '0.30', '2': '0.45', '8': '0.00', '12': '0.50' },
+      '12': { '0': '0.40', '1': '0.50', '2': '0.75', '8': '0.50', '12': '0.00' }
+    };
+
+    function buildHighlightedD4Matrix(highlights) {
+      // highlights: [{ r: '0', c: '8', cls: 'mat-win' }, ...]
+      const map = new Map();
+      (highlights || []).forEach(h => {
+        map.set(`${h.r}-${h.c}`, h.cls);
+        map.set(`${h.c}-${h.r}`, h.cls); // 對稱矩陣同步變色
+      });
+
+      let thead = `<tr><th class="p-1.5 border border-slate-300 text-left bg-slate-100">節點 (hr)</th>` +
+        D4_NODES.map(n => `<th class="p-1.5 border border-slate-300 bg-slate-100">${n.label.replace(' ', '<br>')}</th>`).join('') +
+        `</tr>`;
+
+      let tbody = D4_NODES.map(row => {
+        let cells = D4_NODES.map(col => {
+          const val = D4_DIST[row.id][col.id];
+          const cls = map.get(`${row.id}-${col.id}`) || '';
+          return `<td class="p-1.5 border border-slate-300 transition-colors ${cls}">${val}</td>`;
+        }).join('');
+        return `<tr><td class="p-1.5 border border-slate-300 text-left font-sans font-semibold bg-slate-50">${row.label}</td>${cells}</tr>`;
+      }).join('');
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="text-xs font-bold text-slate-700">Day 4 交通時間模擬矩陣（比較欄位即時變色凸顯）</span>
+          <div class="flex gap-2 text-[10px]">
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">黃底：候選比較</span>
+            <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">藍底：NN 勝出選入</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">紅底：2-opt 移除邊</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">綠底：2-opt 新增邊</span>
+          </div>
+        </div>
+        <table class="w-full text-[11px] text-center border-collapse border border-slate-300 font-mono">
+          <thead>${thead}</thead>
+          <tbody>${tbody}</tbody>
+        </table>
+      `;
+    }
+
+    const MICRO_DATA = {
+      nn: {
+        stageTitle: '① Nearest Neighbor (NN) 最近鄰居法微觀建構（已選節點亮綠圈、矩陣同步高亮）',
+        phaseIdx: 0,
+        steps: [
+          {
+            boxTitle: 'Day 4 NN 建構 — 步驟 1：從住宿 (0 上野) 比較未訪鄰居',
+            cost: '0.20 hr',
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站'],
+            solidEdges: [['上野', '東京車站']],
+            candEdges: [['上野', 'Alpen'], ['上野', 'Pokémon']],
+            matrixHighlights: [
+              { r: '0', c: '8', cls: 'mat-win' },
+              { r: '0', c: '2', cls: 'mat-cand' },
+              { r: '0', c: '12', cls: 'mat-cand' }
+            ],
+            log: [
+              '【起點】位於 0 JR上野站（1 棒球比賽★ 固定為最後一站，暫不列入候選）。',
+              '【矩陣比小】觀察第 0 列變色儲存格：到 8 東京車站 = <span class="text-sky-300 font-bold">0.20 hr</span> ｜ 到 12 Pokémon = <span class="text-amber-300 font-bold">0.40 hr</span> ｜ 到 2 Alpen = <span class="text-amber-300 font-bold">0.55 hr</span>',
+              '【NN 公式】v<sub>next</sub> = argmin_{j ∉ Visited，且符合固定活動限制} c<sub>0,j</sub> = 8（最小成本 0.20 hr） → 選入「8 東京車站」！'
+            ]
+          },
+          {
+            boxTitle: 'Day 4 NN 建構 — 步驟 2：從 (8 東京車站) 尋找最近鄰居',
+            cost: '0.65 hr',
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen'],
+            solidEdges: [['上野', '東京車站'], ['東京車站', 'Alpen']],
+            candEdges: [['東京車站', 'Pokémon']],
+            matrixHighlights: [
+              { r: '8', c: '2', cls: 'mat-win' },
+              { r: '8', c: '12', cls: 'mat-cand' }
+            ],
+            log: [
+              '【目前位置】8 東京車站一番街（累積交通 0.20 hr）。',
+              '【矩陣比小】觀察第 8 列變色儲存格：到 2 Alpen = <span class="text-sky-300 font-bold">0.45 hr</span> ｜ 到 12 Pokémon = <span class="text-amber-300 font-bold">0.50 hr</span>',
+              '【NN 公式】v<sub>next</sub> = argmin{c<sub>8,2</sub>=0.45, c<sub>8,12</sub>=0.50} = 2（最小成本 0.45 hr） → 選入「2 Alpen」(累積 L = 0.65 hr)'
+            ]
+          },
+          {
+            boxTitle: 'Day 4 NN 建構 — 步驟 3：前往唯一剩餘自由節點 (12 Pokémon)',
+            cost: '1.40 hr',
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', 'Pokémon'],
+            solidEdges: [['上野', '東京車站'], ['東京車站', 'Alpen'], ['Alpen', 'Pokémon']],
+            candEdges: [],
+            matrixHighlights: [
+              { r: '2', c: '12', cls: 'mat-win' }
+            ],
+            log: [
+              '【目前位置】2 Alpen TOKYO（累積交通 0.65 hr）。',
+              '【矩陣取值】自由節點僅剩 12 Pokémon Center → 查矩陣 (2, 12) 藍色格 = <span class="text-sky-300 font-bold">0.75 hr</span>！',
+              '【NN 公式】唯一剩餘自由節點 c<sub>2,12</sub> = 0.75 → 累積成本 L = 0.65 + 0.75 = 1.40 hr'
+            ]
+          },
+          {
+            boxTitle: 'Day 4 NN 建構 — 步驟 4：連接固定終點 (1 棒球★) 並返回上野',
+            cost: '2.23 hr',
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            solidEdges: [['上野', '東京車站'], ['東京車站', 'Alpen'], ['Alpen', 'Pokémon'], ['Pokémon', '棒球★'], ['棒球★', '上野']],
+            candEdges: [],
+            matrixHighlights: [
+              { r: '12', c: '1', cls: 'mat-win' },
+              { r: '1', c: '0', cls: 'mat-win' }
+            ],
+            log: [
+              '【收尾連線】查矩陣 (12, 1) = <span class="text-sky-300 font-bold">0.50 hr</span> 前往棒球比賽★，賽後查矩陣 (1, 0) = <span class="text-sky-300 font-bold">0.33 hr</span> 返回上野。',
+              '【NN 總成本公式】L<sub>4</sub> = c<sub>0,8</sub> + c<sub>8,2</sub> + c<sub>2,12</sub> + c<sub>12,1</sub> + c<sub>1,0</sub> = 0.20 + 0.45 + 0.75 + 0.50 + 0.33 = <strong>2.23 hr</strong>'
+            ]
+          }
+        ]
+      },
+      '2opt': {
+        stageTitle: '② 2-opt 局部搜尋改善（右側附「交換前原圖縮圖」對照，清楚看出剪斷與重接變化）',
+        phaseIdx: 1,
+        steps: [
+          {
+            boxTitle: 'Day 4 2-opt — 交換 1：交換連接以降低交通成本',
+            cost: '2.18 hr (Δ = -0.05)',
+            beforeTitle: '交換前原圖 (2.23 hr)',
+            beforeEdges: [['上野', '東京車站'], ['東京車站', 'Alpen'], ['Alpen', 'Pokémon'], ['Pokémon', '棒球★'], ['棒球★', '上野']],
+            beforeRemEdges: [['東京車站', 'Alpen'], ['Pokémon', '棒球★']],
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            // 保留的 3 條邊 (不與 addEdges 重複)
+            solidEdges: [['上野', '東京車站'], ['Pokémon', 'Alpen'], ['棒球★', '上野']],
+            // 剪斷的 2 條舊邊
+            remEdges: [['東京車站', 'Alpen'], ['Pokémon', '棒球★']],
+            // 新接上的 2 條邊 → 加上 solidEdges 剛好是：上野→東京車站→Pokémon→Alpen→棒球★→上野
+            addEdges: [['東京車站', 'Pokémon'], ['Alpen', '棒球★']],
+            matrixHighlights: [
+              { r: '8', c: '2', cls: 'mat-rem' },
+              { r: '12', c: '1', cls: 'mat-rem' },
+              { r: '8', c: '12', cls: 'mat-add' },
+              { r: '2', c: '1', cls: 'mat-add' }
+            ],
+            log: [
+              '【交換前路線】上野 → 東京車站 → Alpen → Pokémon → 棒球★ → 上野 (2.23 hr)',
+              '【紅虛線移除】剪斷「東京車站–Alpen (0.45)」與「Pokémon–棒球★ (0.50)」(原兩邊和 0.95 hr)',
+              '【綠實線新增】接上「東京車站–Pokémon (0.50)」與「Alpen–棒球★ (0.40)」(新兩邊和 0.90 hr)',
+              '【交換後路線】<strong>上野 → 東京車站 → Pokémon → Alpen → 棒球★ → 上野</strong>（Δ = -0.05 hr，降至 2.18 hr）'
+            ]
+          },
+          {
+            boxTitle: 'Day 4 2-opt — 交換 2：調整上野出發順序',
+            cost: '2.08 hr (Δ = -0.10)',
+            beforeTitle: '交換前原圖 (2.18 hr)',
+            beforeEdges: [['上野', '東京車站'], ['東京車站', 'Pokémon'], ['Pokémon', 'Alpen'], ['Alpen', '棒球★'], ['棒球★', '上野']],
+            beforeRemEdges: [['上野', '東京車站'], ['Pokémon', 'Alpen']],
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★'],
+            // 保留的 3 條邊（承接交換 1 結果，保留 Pokémon-東京車站、Alpen-棒球★、棒球★-上野）
+            solidEdges: [['Pokémon', '東京車站'], ['Alpen', '棒球★'], ['棒球★', '上野']],
+            // 剪斷的 2 條舊邊
+            remEdges: [['上野', '東京車站'], ['Pokémon', 'Alpen']],
+            // 新接上的 2 條邊 → 加上 solidEdges 剛好是：上野→Pokémon→東京車站→Alpen→棒球★→上野
+            addEdges: [['上野', 'Pokémon'], ['東京車站', 'Alpen']],
+            matrixHighlights: [
+              { r: '0', c: '8', cls: 'mat-rem' },
+              { r: '12', c: '2', cls: 'mat-rem' },
+              { r: '0', c: '12', cls: 'mat-add' },
+              { r: '8', c: '2', cls: 'mat-add' }
+            ],
+            log: [
+              '【承接交換 1 路線】上野 → 東京車站 → Pokémon → Alpen → 棒球★ → 上野 (2.18 hr)',
+              '【紅虛線移除】剪斷「上野–東京車站 (0.20)」與「Pokémon–Alpen (0.75)」(原兩邊和 0.95 hr)',
+              '【綠實線新增】接上「上野–Pokémon (0.40)」與「東京車站–Alpen (0.45)」(新兩邊和 0.85 hr)',
+              '【交換後路線】<strong>上野 → Pokémon → 東京車站 → Alpen → 棒球★ → 上野</strong>（Δ = -0.10 hr，降至 2.08 hr）',
+              '【停止條件】依 First Improvement，成功交換後重新檢查；在棒球固定最後的限制下，無更低成本的 2-opt 交換即停止，非全域最佳保證。'
+            ]
+          }
+        ]
+      },
+      fb: {
+        stageTitle: '③ 回饋調整紀錄（超時警示 → 跨日移動 → 重新求解）',
+        phaseIdx: 2,
+        steps: [
+          {
+            boxTitle: '回饋步驟 1：可行性檢查亮紅燈（偵測超時）',
+            cost: '超時警示！',
+            nodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★', '野球殿堂'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', 'Pokémon', '棒球★', '野球殿堂'],
+            solidEdges: [['上野', 'Pokémon'], ['Pokémon', '東京車站'], ['東京車站', 'Alpen'], ['Alpen', '棒球★'], ['棒球★', '上野']],
+            log: [
+              '【時間檢查示例】將 2-opt 後的交通時間加回每日停留與休息時間，檢查是否超過上限：',
+              '⚠ Day 4 檢查式：S<sub>4</sub> + R<sub>4</sub> + L<sub>4</sub> = 8.0 + 2.0 + 2.08 = <strong>12.08 hr &gt; T<sub>4</sub> + F<sub>4</sub> (11.5 + 0 = 11.5 hr)</strong>，超限 +0.58 hr！',
+              '⚠ Day 6 檢查式：S_6 + R_6 + L_6 = 2.0 + 0.5 + 0.76 = <strong>3.26 hr &gt; T_6 + F_6 (3.0 + 0 = 3.0 hr)</strong>，超限 +0.26 hr！',
+              '【啟動回饋】不直接刪除景點（保留 217 分），回溯 Stage 02 搜尋「跨日移動」可行解！'
+            ]
+          },
+          {
+            boxTitle: '回饋步驟 2：重現兩項跨日移動',
+            cost: '跨日搬移中...',
+            nodes: ['上野', '東京車站', 'Alpen', '棒球★', '野球殿堂', 'Pokémon', '晴空塔'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', '棒球★', '野球殿堂'],
+            remEdges: [['上野', 'Pokémon'], ['Pokémon', '東京車站']],
+            addEdges: [['Alpen', '野球殿堂'], ['野球殿堂', '棒球★']],
+            log: [
+              '【移動一（解決 Day 4 超時）】將「12 Pokémon Center (1.0 hr)」由 Day 4 移至同屬【押上區】的 Day 2（Day 2 有 1.0 hr 彈性可用）。',
+              '【移動二（解決 Day 6 超時）】將「03 野球殿堂博物館 (1.0 hr)」由 Day 6 移至同屬【水道橋區】的 Day 4（補回 Day 4 移出的 1.0 hr 容量，且就在東京巨蛋旁！）。',
+              '【檢查總分】15 個景點全數保留，家庭總滿意度依然維持 217 分！'
+            ]
+          },
+          {
+            boxTitle: '回饋步驟 3：受影響日期重新求解紀錄（時間檢查通過）',
+            cost: '7.07 hr (可行解)',
+            nodes: ['上野', '東京車站', 'Alpen', '野球殿堂', '棒球★'],
+            visitedNodes: ['上野', '東京車站', 'Alpen', '野球殿堂', '棒球★'],
+            solidEdges: [['上野', '東京車站'], ['東京車站', 'Alpen'], ['Alpen', '野球殿堂'], ['野球殿堂', '棒球★'], ['棒球★', '上野']],
+            log: [
+              '【Day 2 調整】停留 6.5 + 休息 2 + 交通 1.85 = 10.35 hr ≤ 10.5 hr。',
+              '【Day 4 重新求解紀錄】NN 1.63 hr → 2-opt 1.43 hr，減少 0.20 hr。',
+              '【重算 Day 4】新路線：上野 → 東京車站 → Alpen → 野球殿堂 → 棒球★ → 上野，經 2-opt 後交通大幅降至 <strong>1.43 hr</strong>！總時間 11.43 ≤ 11.5 hr（通過）。',
+              '【重算 Day 6】僅剩上野藥妝採買，往返交通降至 <strong>0.20 hr</strong>！總時間 1.70 ≤ 3.0 hr（通過）。',
+              '【最終改善率公式】Improvement = (L<sub>NN</sub> − L<sub>Final</sub>) / L<sub>NN</sub> × 100% = (8.39 − 7.07) / 8.39 × 100% = <strong>15.73%</strong>！'
+            ]
+          }
+        ]
+      }
+    };
+
+    // Additional replay records, not a live optimizer.
+    const stopStep = { ...MICRO_DATA['2opt'].steps[1], boxTitle: 'Day 4｜停止條件檢查', cost: '2.08 hr', beforeEdges: null, remEdges: [], addEdges: [], matrixHighlights: [], solidEdges: [['上野','Pokémon'],['Pokémon','東京車站'],['東京車站','Alpen'],['Alpen','棒球★'],['棒球★','上野']], log: ['固定棒球最後，三個可反轉區段的候選成本：2.18、2.33、2.23 hr，均不低於2.08 hr。停止局部搜尋。','Day 5：2.20 → 2.19 hr；全日合計8.23 hr，較NN減少1.91%。'] };
+    MICRO_DATA['2opt'].steps.push(stopStep);
+    const finalFb = MICRO_DATA.fb.steps[2];
+    MICRO_DATA.fb.steps.splice(2,0,{...finalFb, boxTitle:'回饋步驟 3：Day 4 重新建立 NN 路線', cost:'1.63 hr', solidEdges:[['上野','東京車站'],['東京車站','野球殿堂'],['野球殿堂','Alpen'],['Alpen','棒球★'],['棒球★','上野']], log:['上野 → 東京車站 → 野球殿堂 → Alpen → 棒球★ → 上野','0.20 + 0.30 + 0.40 + 0.40 + 0.33 = 1.63 hr。','下一步重現2-opt交換：移除東京車站–野球殿堂0.30及Alpen–棒球0.40；新增東京車站–Alpen0.45及野球殿堂–棒球0.05。']});
+    finalFb.boxTitle='回饋步驟 4：2-opt交換及最終時間檢查';
+    finalFb.log.unshift('【交換成本】1.63 − (0.30 + 0.40) + (0.45 + 0.05) = 1.43 hr。');
+    finalFb.log.push('【其他限制】Day 2、5交通各≤3 hr；Day 6為0.20≤0.50 hr；Day 4僅剩0.07 hr緩衝。棒球固定17:00–21:00及營業時段屬研究設定，未由網頁逐時驗證。');
+    const TSP_TABLE_PHASES = [
+      {
+        summary: '① NN 初始總交通：8.39 hr｜狀態：Day 4、Day 6 超限',
+        days: [
+          { d: 1, route: '桃園 → 成田，入住上野住宿（休息日）', stay: 0, rest: 0, travel: 0, limit: 0, ok: true },
+          { d: 2, route: '上野 → 淺草寺 → 水族館 → 晴空塔 → Bic Camera → 上野', stay: 5.5, rest: 2.0, travel: 1.80, limit: 10.5, ok: true },
+          { d: 3, route: '上野 → 東京迪士尼樂園★ → 上野', stay: 7.0, rest: 2.0, travel: 1.40, limit: 11.5, ok: true },
+          { d: 4, route: '上野 → 東京車站 → Alpen → Pokémon → 棒球★ → 上野', stay: 8.0, rest: 2.0, travel: 2.23, limit: 11.5, ok: false, over: '+0.73' },
+          { d: 5, route: '上野 → 東京鐵塔 → Kiddy Land → 御苑 → 都廳 → 上野', stay: 5.0, rest: 2.0, travel: 2.20, limit: 10.0, ok: true },
+          { d: 6, route: '上野 → 上野藥妝 → 野球殿堂 → 上野', stay: 2.0, rest: 0.5, travel: 0.76, limit: 3.0, ok: false, over: '+0.26' }
+        ]
+      },
+      {
+        summary: '② 2-opt 改善後總交通：8.23 hr (-1.91%)｜狀態：仍需回饋調整',
+        days: [
+          { d: 1, route: '桃園 → 成田，入住上野住宿（休息日）', stay: 0, rest: 0, travel: 0, limit: 0, ok: true },
+          { d: 2, route: '上野 → 淺草寺 → 水族館 → 晴空塔 → Bic Camera → 上野', stay: 5.5, rest: 2.0, travel: 1.80, limit: 10.5, ok: true },
+          { d: 3, route: '上野 → 東京迪士尼樂園★ → 上野', stay: 7.0, rest: 2.0, travel: 1.40, limit: 11.5, ok: true },
+          { d: 4, route: '上野 → Pokémon → 東京車站 → Alpen → 棒球★ → 上野', stay: 8.0, rest: 2.0, travel: 2.08, limit: 11.5, ok: false, over: '+0.58' },
+          { d: 5, route: '上野 → 東京鐵塔 → Kiddy Land → 都廳 → 御苑 → 上野', stay: 5.0, rest: 2.0, travel: 2.19, limit: 10.0, ok: true },
+          { d: 6, route: '上野 → 上野藥妝 → 野球殿堂 → 上野', stay: 2.0, rest: 0.5, travel: 0.76, limit: 3.0, ok: false, over: '+0.26' }
+        ]
+      },
+      {
+        summary: '③ 回饋調整後總交通：7.07 hr (總改善 15.73%)｜狀態：✓ 模型時間檢查通過',
+        days: [
+          { d: 1, route: '桃園 → 成田，入住上野住宿（休息日）', stay: 0, rest: 0, travel: 0, limit: 0, ok: true },
+          { d: 2, route: '上野 → 淺草寺 → Pokémon → 水族館 → 晴空塔 → Bic Camera → 上野', stay: 6.5, rest: 2.0, travel: 1.85, limit: 10.5, ok: true },
+          { d: 3, route: '上野 → 東京迪士尼樂園★ → 上野', stay: 7.0, rest: 2.0, travel: 1.40, limit: 11.5, ok: true },
+          { d: 4, route: '上野 → 東京車站 → Alpen → 野球殿堂 → 棒球★ → 上野', stay: 8.0, rest: 2.0, travel: 1.43, limit: 11.5, ok: true },
+          { d: 5, route: '上野 → 東京鐵塔 → Kiddy Land → 都廳 → 御苑 → 上野', stay: 5.0, rest: 2.0, travel: 2.19, limit: 10.0, ok: true },
+          { d: 6, route: '上野 → 上野藥妝採買 → 上野（13:00 前往機場）', stay: 1.0, rest: 0.5, travel: 0.20, limit: 3.0, ok: true }
+        ]
+      }
+    ];
+
+    // 延伸改善：保留原始三階段紀錄，另建立替換方案。
+    const baseIds = [1,2,3,6,7,8,12,13,14,16,17,18,19,22,23];
+    const improvedIds = baseIds.map(i => i===7?9:i);
+    function scoreIds(ids) { return ids.reduce((a,id)=>a.map((v,k)=>v+SPOTS.find(s=>s.id===id).s[k]),[0,0,0,0]); }
+    const baseScores=scoreIds(baseIds), improvedScores=scoreIds(improvedIds);
+    const improvedDays=TSP_TABLE_PHASES[2].days.map(d=>d.d===6?{...d,route:'上野 → 國立科學博物館 → 上野（13:00 前往機場）',stay:2,travel:.40}: {...d});
+    TSP_TABLE_PHASES.push({summary:'④ 延伸替換｜223 分（+6）｜總交通 7.27 hr｜模型時間符合',days:improvedDays});
+    MICRO_DATA.fb.stageTitle='③ 回饋調整（可行性修復 → 延伸滿意度改善）';
+    const replacementThreshold = .50;
+    function replacementDayChecks(days) {
+      return days.map(d=>{const original=d.limit-([0,0,1,1,0,1,0][d.d]); const total=d.stay+d.travel+d.rest; const remaining=Number((original-total).toFixed(2)); return {day:d.d,original,total,remaining,excluded:d.d===1||d.d===3,active:d.d!==1&&d.d!==3&&remaining>=replacementThreshold};});
+    }
+    const replacementCandidates=SPOTS.filter(s=>!baseIds.includes(s.id)).sort((a,b)=>b.total-a.total||a.id-b.id);
+    const replacementGraph={nodes:['上野','上野藥妝','科學博物館'],visitedNodes:['上野','上野藥妝'],solidEdges:[['上野','上野藥妝']]};
+    const replacementAcceptedGraph={nodes:['上野','上野藥妝','科學博物館'],visitedNodes:['上野','科學博物館'],remEdges:[['上野','上野藥妝']],addEdges:[['上野','科學博物館']]};
+    MICRO_DATA.fb.steps.push(
+      {...replacementGraph,boxTitle:'回饋步驟 5：第一輪逐日啟動檢查',cost:'217 分',log:['原始剩餘時間 ≥ 0.50 hr 才啟動；不含彈性時間。','排除 Day 1、Day 3；僅 Day 6 達門檻。','Day 6 剩餘 1.30 hr，小於最短未入選停留 1.50 hr，改採替換。']},
+      {...replacementGraph,boxTitle:'回饋步驟 6：候選排序與首次改善',cost:'217 分（搜尋中）',log:['依滿意度降序，同分依 ID 升序。','11 上野動物園：3.00 + 0.50 > 3.00，排除。','04 秋葉原：本案例假設購物 10:00 開始，停留至 12:00，無返程時間，排除。','09 科學博物館：2.00 + 0.50 + 0.40 = 2.90，符合；其餘候選不再檢查。']},
+      {...replacementAcceptedGraph,boxTitle:'回饋步驟 7：接受 Day 6 景點替換',cost:'223 分（+6）',log:['移除 07，加入 09；217 − 10 + 16 = 223 分。','ΔH = (2−1)+(0.40−0.20) = 1.20 ≤ 1.30 hr。','往返 0.40 ≤ 0.50 hr；總計 2.90 ≤ 3.00 hr。','09:00–09:30 休息；09:30–09:42 步行；09:42–11:42 參觀；11:42–11:54 返回。','一般開館 09:00–17:00；必要活動及家庭偏好類別仍符合。']},
+      {...replacementAcceptedGraph,boxTitle:'回饋步驟 8：第二輪檢查與停止',cost:'223 分（停止）',log:['接受改善後重新檢查全部日期。','Day 6 原始剩餘 0.10 hr；其他日期不變。','無符合 0.50 hr 門檻的日期，停止搜尋。','本案例為門檻限制下的改善解，不代表完整鄰域局部最佳。']}
+    );
+    function replacementTable(headers,rows){return `<table class="w-full text-xs border-collapse"><thead class="bg-slate-100"><tr>${headers.map(v=>`<th class="border border-slate-300 p-1">${v}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td class="border border-slate-300 p-1 text-center">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+    function extensionContext(idx) {
+      if(idx===4||idx===7){const checks=replacementDayChecks(TSP_TABLE_PHASES[idx===4?2:3].days);return `<div class="text-xs font-bold mb-1">${idx===4?'第一輪':'第二輪'}｜原始剩餘時間檢查（門檻 0.50 hr）</div>`+replacementTable(['日期','原始上限','實際總計','原始剩餘','判定'],checks.map(d=>['Day '+d.day,d.original.toFixed(2),d.total.toFixed(2),d.remaining.toFixed(2),d.excluded?'排除':d.active?'<strong style="color:#39765D">啟動</strong>':'不啟動']));}
+      if(idx===5){const status={11:'排除：停留超限',4:'排除：假設 10:00 開始購物',9:'接受：2.90 hr'};return '<div class="text-xs font-bold mb-1">Day 6｜候選排序（First Improvement）</div>'+replacementTable(['ID／景點','停留','分數','判定'],replacementCandidates.map(s=>[String(s.id).padStart(2,'0')+' '+s.name,s.dur.toFixed(2),s.total,status[s.id]||'未搜尋']))+'<p class="text-xs mt-1">秋葉原購物開始時間為案例假設；未逐一驗證實際營業時間。</p>';}
+      return '<div class="text-xs font-bold mb-1">Day 6 替換前後比較</div>'+replacementTable(['項目','原方案','替換方案'],[['景點','07 上野藥妝','09 科學博物館'],['停留 (hr)','1.00','2.00'],['交通 (hr)','0.20','0.40'],['總時間 (hr)','1.70','2.90'],['剩餘 (hr)','1.30','0.10'],['滿意度','10','16']]);
+    }
+    function renderStage3Results(phase) {
+      const el=document.getElementById('stage3Results');
+      el.hidden=phase<2;
+      if(phase<2)return;
+      const extended=phase===3, days=TSP_TABLE_PHASES[phase].days;
+      const sum=k=>days.reduce((a,d)=>a+d[k],0);
+      const stay=sum('stay'), travel=sum('travel'), rest=sum('rest'), total=stay+travel+rest, remain=sum('limit')-total;
+      const scores=extended?improvedScores:baseScores;
+      const metrics=[['入選景點數','15 / 23','持平','#344D63'],['總家庭滿意度',scores.reduce((a,b)=>a+b,0)+' 分',extended?'↑ 6 分':'原始可行解','#39765D'],['景點停留',stay.toFixed(2)+' hr',extended?'↑ 1.00 hr':'初始容量 27.50 hr','#39765D'],['總交通',travel.toFixed(2)+' hr',extended?'↑ 0.20 hr':'較 NN 減少 1.32 hr','#927BB5'],['實際總時間',total.toFixed(2)+' hr',extended?'↑ 1.20 hr':'含休息 8.50 hr','#344D63'],['剩餘時間',remain.toFixed(2)+' hr',extended?'↓ 1.20 hr':'最大上限 46.50 hr','#B45309']];
+      el.innerHTML=`<h3 class="font-bold text-lg mb-3">最終求解結果（${extended?'延伸改善解':'原始可行解'}）</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${metrics.map(([label,value,delta,color])=>`<div class="card p-4"><div class="text-xs text-slate-500">${label}</div><div class="text-2xl font-bold mt-1" style="color:${color}">${value}</div><div class="text-xs mt-1" style="color:${color}">${delta}</div></div>`).join('')}</div><div class="card p-4 mt-3"><h4 class="font-bold text-sm mb-3">四位家庭成員個人滿意度分布</h4>${scores.map((v,i)=>{const diff=v-baseScores[i];return `<div style="display:grid;grid-template-columns:40px 1fr 85px;align-items:center;gap:10px;margin:10px 0;font-size:13px"><span>${['爸爸','媽媽','弟弟','妹妹'][i]}</span><div style="position:relative;height:18px;background:#e2e8f0;border-radius:5px;overflow:hidden"><div style="height:100%;width:${v/75*100}%;background:#679C87"></div>${extended?`<div style="position:absolute;top:0;bottom:0;left:${baseScores[i]/75*100}%;border-left:2px solid #344D63"></div>`:''}</div><span style="text-align:right;font-weight:bold">${v} 分 ${extended?`<span style="color:${diff<0?'#B45309':'#39765D'}">${diff<0?'↓':'↑'} ${Math.abs(diff)}</span>`:''}</span></div>`}).join('')}<p class="text-xs text-slate-600">每人最高 75 分。${extended?'深色刻線為原始分數；箭頭表示相對原始可行解的變化。':''}</p></div><p class="text-sm mt-3" style="color:#475569">${extended?'以增加 1.00 hr 停留及 0.20 hr 交通，換取 6 分滿意度；每日模型時間限制仍符合。':'取得符合每日模型時間限制的可行解。'}</p>`;
+    }
+    let curMicroKey = 'nn';
+    let curMicroIdx = 0;
+
+    function selectMicroStage(key) {
+      curMicroKey = key;
+      curMicroIdx = 0;
+      ['nn', '2opt', 'fb'].forEach(k => {
+        const btn = document.getElementById(`microMode-${k}`);
+        if (k === key) {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-[#2B3A4A] text-white shadow cursor-pointer';
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer';
+        }
+      });
+      renderMicroStage();
+    }
+
+    function prevMicroStep() {
+      if (curMicroIdx > 0) {
+        curMicroIdx--;
+        renderMicroStage();
+      }
+    }
+
+    function nextMicroStep() {
+      const total = MICRO_DATA[curMicroKey].steps.length;
+      if (curMicroIdx < total - 1) {
+        curMicroIdx++;
+        renderMicroStage();
+      }
+    }
+
+    function renderMicroStage() {
+      const stage = MICRO_DATA[curMicroKey];
+      const step = stage.steps[curMicroIdx];
+
+      document.querySelector('[onclick="prevMicroStep()"]').disabled = curMicroIdx===0;
+      document.querySelector('[onclick="nextMicroStep()"]').disabled = curMicroIdx===stage.steps.length-1;
+      document.getElementById('microStageTitle').textContent = stage.stageTitle;
+      document.getElementById('microStepIndicator').textContent = `Step ${curMicroIdx + 1} / ${stage.steps.length}`;
+      document.getElementById('svgBoxTitle').textContent = step.boxTitle;
+      document.getElementById('svgCostBadge').textContent = `成本狀態：${step.cost}`;
+
+      document.getElementById('microLogBox').innerHTML = step.log.map(line => `<div>${line}</div>`).join('');
+
+      if (curMicroKey === 'fb' && curMicroIdx >= 4) {
+        document.getElementById('microContextTableBox').innerHTML = extensionContext(curMicroIdx);
+      } else if (curMicroKey === 'fb') {
+        document.getElementById('microContextTableBox').innerHTML = `
+          <div class="text-xs font-bold text-slate-600 mb-1.5">跨日回饋移動前後對照表（簡報 P.16｜完整紀錄預覽，非當前步驟即時計算）</div>
+          <table class="w-full text-xs text-left border-collapse border border-slate-300">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-2 border border-slate-300">受影響日期</th>
+                <th class="p-2 border border-slate-300">調整動作</th>
+                <th class="p-2 border border-slate-300 text-right">調整前交通</th>
+                <th class="p-2 border border-slate-300 text-right">調整後交通</th>
+                <th class="p-2 border border-slate-300 text-center">總時間檢查</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2 border border-slate-300 font-bold">Day 2</td><td class="p-2 border border-slate-300">接收 Pokémon Center (押上同區)</td><td class="p-2 border border-slate-300 text-right font-mono">1.80 hr</td><td class="p-2 border border-slate-300 text-right font-mono">1.85 hr</td><td class="p-2 border border-slate-300 text-center text-emerald-700 font-bold">10.35 ≤ 10.5 ✓</td></tr>
+              <tr class="bg-emerald-50/70"><td class="p-2 border border-slate-300 font-bold">Day 4</td><td class="p-2 border border-slate-300">移出 Pokémon、移入 野球殿堂 (水道橋同區)</td><td class="p-2 border border-slate-300 text-right font-mono text-rose-600">2.08 hr</td><td class="p-2 border border-slate-300 text-right font-mono font-bold text-emerald-700">1.43 hr</td><td class="p-2 border border-slate-300 text-center text-emerald-700 font-bold">11.43 ≤ 11.5 ✓</td></tr>
+              <tr class="bg-emerald-50/70"><td class="p-2 border border-slate-300 font-bold">Day 6</td><td class="p-2 border border-slate-300">移出 野球殿堂 (僅留上野藥妝)</td><td class="p-2 border border-slate-300 text-right font-mono text-rose-600">0.76 hr</td><td class="p-2 border border-slate-300 text-right font-mono font-bold text-emerald-700">0.20 hr</td><td class="p-2 border border-slate-300 text-center text-emerald-700 font-bold">1.70 ≤ 3.0 ✓</td></tr>
+            </tbody>
+          </table>
+        `;
+      } else {
+        document.getElementById('microContextTableBox').innerHTML = buildHighlightedD4Matrix(step.matrixHighlights);
+      }
+
+      const svg = document.getElementById('microSvg');
+      let svgHtml = `
+        <path d="M24 49 V20 L19 29 M24 20 L29 29" stroke="#64748B" stroke-width="1.5" fill="none"/><text x="24" y="14" text-anchor="middle" fill="#64748B" font-size="13">N 北</text>
+        
+      `;
+
+      (step.solidEdges || []).forEach(([a, b]) => {
+        const p1 = MICRO_COORDS[a], p2 = MICRO_COORDS[b];
+        if (p1 && p2) svgHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#2B3A4A" stroke-width="2.5" />`;
+      });
+
+      (step.candEdges || []).forEach(([a, b]) => {
+        const p1 = MICRO_COORDS[a], p2 = MICRO_COORDS[b];
+        if (p1 && p2) svgHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#D97706" stroke-width="2" stroke-dasharray="5,4" />`;
+      });
+
+      (step.remEdges || []).forEach(([a, b]) => {
+        const p1 = MICRO_COORDS[a], p2 = MICRO_COORDS[b];
+        if (p1 && p2) svgHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="5,4" />`;
+      });
+
+      (step.addEdges || []).forEach(([a, b]) => {
+        const p1 = MICRO_COORDS[a], p2 = MICRO_COORDS[b];
+        if (p1 && p2) svgHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#059669" stroke-width="3" />`;
+      });
+
+      const visitedSet = new Set(step.visitedNodes || step.nodes || []);
+      (step.nodes || []).forEach(n => {
+        const pt = MICRO_COORDS[n];
+        if (!pt) return;
+        const isVisited = visitedSet.has(n);
+        const r = n === '上野' ? 10 : 8;
+        if (isVisited) {
+          // 已選擇節點：亮綠色外環 + 實心色塊 + 深色粗體字
+          svgHtml += `
+            <circle cx="${pt.x}" cy="${pt.y}" r="${r + 4}" fill="none" stroke="#10B981" stroke-width="2.5" />
+            <circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${pt.color}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${pt.x}" y="${pt.y + pt.dy}" text-anchor="middle" fill="#065F46" font-size="15" font-weight="bold">${pt.label} ✓</text>
+          `;
+        } else {
+          // 尚未選擇節點：灰白底 + 虛線外框 + 淺灰字
+          svgHtml += `
+            <circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3,2" />
+            <text x="${pt.x}" y="${pt.y + pt.dy}" text-anchor="middle" fill="#64748B" font-size="15" font-weight="normal">${pt.label} (未選)</text>
+          `;
+        }
+      });
+
+      svg.innerHTML = svgHtml;
+
+      // Render Miniature Before-Swap Graph if present (2-opt mode)
+      const beforeWrap = document.getElementById('beforeMiniWrapper');
+      const mainWrap = document.getElementById('mainSvgWrapper');
+      const mainSub = document.getElementById('mainSvgSubtitle');
+      if (step.beforeEdges) {
+        beforeWrap.classList.remove('hidden');
+        mainWrap.className = 'dual-graph w-full sm:w-[58%] flex flex-col items-center';
+        mainSub.classList.remove('hidden');
+        document.getElementById('beforeMiniTitle').textContent = step.beforeTitle || '交換前原圖';
+
+        
+        let miniHtml = `
+          <path d="M24 49 V20 L19 29 M24 20 L29 29" stroke="#64748B" stroke-width="1.5" fill="none"/><text x="24" y="14" text-anchor="middle" fill="#64748B" font-size="13">N 北</text>
+        `;
+        step.beforeEdges.forEach(([a, b]) => {
+          const p1 = MICRO_COORDS[a], p2 = MICRO_COORDS[b];
+          if (!p1 || !p2) return;
+          miniHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#111111" stroke-width="2.5" />`;
+        });
+        (step.nodes || []).forEach(n => {
+          const pt = MICRO_COORDS[n];
+          if (!pt) return;
+          const r = n === '上野' ? 10 : 8;
+          miniHtml += `
+            <circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${pt.color}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${pt.x}" y="${pt.y + pt.dy}" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="bold">${pt.label.split(' ')[1]}</text>
+          `;
+        });
+        document.getElementById('beforeMiniSvg').innerHTML = miniHtml;
+      } else {
+        beforeWrap.classList.add('hidden');
+        mainWrap.className = 'w-full flex flex-col items-center';
+        mainSub.classList.add('hidden');
+      }
+
+      const tPhase = TSP_TABLE_PHASES[curMicroKey === 'fb' ? (curMicroIdx<3?1:curMicroIdx<6?2:3) : curMicroKey === '2opt' && curMicroIdx < 1 ? 0 : stage.phaseIdx];
+      document.getElementById('overallTravelSummary').textContent = tPhase.summary;
+      renderStage3Results(TSP_TABLE_PHASES.indexOf(tPhase));
+      const diffText = v => (Math.round(v*100)/100).toFixed(2);
+      const diffColor = (v,max=false) => v>0.005?'#166534':v< -0.005?(max?'#be123c':'#b45309'):'#64748b';
+      document.getElementById('tspScheduleBody').innerHTML = tPhase.days.map(d => {
+        const total = d.stay + d.rest + d.travel;
+        const flex = [2,3,5].includes(d.d) ? 1 : 0;
+        const original = d.limit-flex;
+        const used = Math.min(flex,Math.max(0,total-original));
+        const remaining = d.limit-total;
+        const statusBadge = d.ok
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✓ 時間符合</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">⚠ 超限 ${d.over}h</span>`;
+        return `
+          <tr class="${!d.ok ? 'bg-rose-50/70' : ''}">
+            <td class="py-2.5 px-3 font-bold">Day ${d.d}</td>
+            <td class="py-2.5 px-3 leading-snug">${d.route}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#e8edf2;">${d.d===1?'—':(d.rest).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#e5f1eb;">${d.d===1?'—':([0,0,5.5,7,8,5,2][d.d]).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#e5f1eb;">${d.d===1?'—':(d.stay).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#eee8f6;">${d.d===1?'—':([0,0,2,1.5,1.5,2,0.5][d.d]).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#eee8f6;font-weight:bold;">${d.d===1?'—':(d.travel).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#fff0d9;">${d.d===1?'—':(flex).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#fff0d9;${used>0?'color:#b45309;font-weight:bold':''}">${d.d===1?'—':(used).toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#d5e3f2;font-weight:bold;">${d.d===1?'—':total.toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#e4edf7;">${d.d===1?'—':original.toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#e4edf7;font-weight:bold;color:${diffColor(original-total)}">${d.d===1?'—':diffText(original-total)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#edf3fa;">${d.d===1?'—':d.limit.toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-mono" style="background:#edf3fa;font-weight:bold;color:${diffColor(remaining,true)}">${d.d===1?'—':diffText(remaining)}</td>
+            <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+      const sums = tPhase.days.reduce((a,d) => {
+        const flex = [2,3,5].includes(d.d) ? 1 : 0;
+        const total = d.stay+d.rest+d.travel;
+        const original = d.limit-flex;
+        const vals = [d.rest,[0,0,5.5,7,8,5,2][d.d],d.stay,[0,0,2,1.5,1.5,2,0.5][d.d],d.travel,flex,Math.min(flex,Math.max(0,total-original)),original,d.limit,total];
+        if(d.d!==1) vals.forEach((v,i)=>a[i]+=v);
+        return a;
+      },Array(10).fill(0));
+      const allOk=tPhase.days.every(d=>d.ok);
+      const colors=['#AAB9C8','#A4C7B7','#A4C7B7','#C4B4DB','#C4B4DB','#E9C88E','#E9C88E','#A9C2DF','#A9C2DF','#A9C2DF'];
+      document.getElementById('tspScheduleBody').insertAdjacentHTML('beforeend',`<tr style="border-top:2px solid #62778A;font-weight:bold;color:#344D63"><td colspan="2" style="background:#62778A;color:white;padding:10px 12px">六天總計（hr）</td>${sums.slice(0,7).map((v,i)=>`<td class="py-2.5 px-2 text-right font-mono" style="background:${colors[i]}">${v.toFixed(2)}</td>`).join('')}${[[sums[9],'#A9C2DF',''],[sums[7],'#B6CBE2',''],[sums[7]-sums[9],'#B6CBE2',diffColor(sums[7]-sums[9])],[sums[8],'#D0DEEE',''],[sums[8]-sums[9],'#D0DEEE',diffColor(sums[8]-sums[9],true)]].map(([v,c,fg])=>`<td class="py-2.5 px-2 text-right font-mono" style="background:${c};color:${fg||'#344D63'}">${diffText(v)}</td>`).join('')}<td class="py-2.5 px-3 text-center" style="background:#e8edf2;color:${allOk?'#166534':'#be123c'}">${allOk?'✓ 全部符合':'⚠ 部分超限'}</td></tr>`);
+
+    }
+
+    // ================= 6. 分頁切換與全域初始化 =================
+    function switchTab(idx) {
+      [0, 1, 2, 3].forEach(i => {
+        document.getElementById(`panel-${i}`).classList.toggle('hidden', i !== idx);
+        const btn = document.getElementById(`tab-${i}`);
+        if (i === idx) {
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-700', 'hover:bg-white/60');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-slate-700', 'hover:bg-white/60');
+        }
+      });
+    }
+
+    // Init
+    renderCandidates();
+    solveKnapsack(27.5);
+    resetDpDemo();
+    resetGreedy();
+    selectMicroStage('nn');
+  </script>
+</body>
+</html>
